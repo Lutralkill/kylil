@@ -1,0 +1,2085 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11152d">
+  <meta name="description" content="A spoiler-filled guide to the story of the Kingdom Hearts games.">
+  <link rel="canonical" href="https://kings.com/">
+  <title>Kingdom Hearts — Story Archive</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("kh-story-archive-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+      const savedAccent = localStorage.getItem("kh-story-archive-accent");
+      if (["classic", "violet", "rose", "mint", "ocean", "sunset"].includes(savedAccent)) {
+        document.documentElement.dataset.accent = savedAccent;
+      }
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fbfbff;
+      --muted: #c5dcf2;
+      --panel: #112b49;
+      --panel-light: #1a3b5f;
+      --line: #c0e8ff40;
+      --gold: #75d5ff;
+      --gold-text: #c8efff;
+      --blue: #86bdff;
+      --page-background: #06172d;
+      --panel-background: #0a1f37f2;
+      --card-background: linear-gradient(135deg, #15385c, #0b1d34 76%);
+      --copy: #dceeff;
+      --input-background: #091a31;
+      --surface-highlight: #9bdcff0d;
+      --accent-border: #7dcfff66;
+      --ventus-glow: #2a9ce833;
+      --vanitas-glow: #d5526c24;
+      --roxas-glow: #9a79df26;
+      --shadow: #03081766;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --ink: #171126;
+      --muted: #352c4e;
+      --panel: #fdfaff;
+      --panel-light: #f2ecfa;
+      --line: #51456d66;
+      --gold: #624096;
+      --gold-text: #472c75;
+      --blue: #493d8e;
+      --page-background: #eee8f8;
+      --panel-background: #fdfaff;
+      --card-background: linear-gradient(135deg, #fffaff, #f1eafb 76%);
+      --copy: #292239;
+      --input-background: #fffaff;
+      --surface-highlight: #7251a30d;
+      --accent-border: #5e4d7b66;
+      --ventus-glow: #7454bf1c;
+      --vanitas-glow: #a8447912;
+      --roxas-glow: #5b43a212;
+      --shadow: #2d1f4a1a;
+    }
+
+    :root[data-accent="violet"] {
+      --gold: #c5a5ff;
+      --gold-text: #e4d5ff;
+      --blue: #b7c9ff;
+      --accent-border: #b7c9ff55;
+      --surface-highlight: #b7c9ff10;
+      --ventus-glow: #8d78e72b;
+      --vanitas-glow: #a25cc124;
+      --roxas-glow: #bd9cff26;
+    }
+    :root[data-theme="light"][data-accent="violet"] {
+      --gold: #7047ad;
+      --gold-text: #5c368f;
+      --blue: #496da8;
+      --accent-border: #7047ad55;
+      --surface-highlight: #7047ad10;
+      --ventus-glow: #8d78e71c;
+      --vanitas-glow: #a25cc112;
+      --roxas-glow: #bd9cff12;
+    }
+    :root[data-accent="rose"] {
+      --gold: #ff91ae;
+      --gold-text: #ffd1de;
+      --blue: #ffb1c2;
+      --accent-border: #ffb1c255;
+      --surface-highlight: #ffb1c210;
+      --ventus-glow: #ef8ca62b;
+      --vanitas-glow: #d5526c24;
+      --roxas-glow: #b676cf26;
+    }
+    :root[data-theme="light"][data-accent="rose"] {
+      --gold: #ad3e62;
+      --gold-text: #87304d;
+      --blue: #a64765;
+      --accent-border: #ad3e6255;
+      --surface-highlight: #ad3e6210;
+      --ventus-glow: #ef8ca61c;
+      --vanitas-glow: #d5526c12;
+      --roxas-glow: #b676cf12;
+    }
+    :root[data-accent="mint"] {
+      --gold: #77dfb0;
+      --gold-text: #b8f5d6;
+      --blue: #8fe6d0;
+      --accent-border: #8fe6d055;
+      --surface-highlight: #8fe6d010;
+      --ventus-glow: #52d2b12b;
+      --vanitas-glow: #488c9c24;
+      --roxas-glow: #6ea88926;
+    }
+    :root[data-theme="light"][data-accent="mint"] {
+      --gold: #167454;
+      --gold-text: #115c43;
+      --blue: #176f71;
+      --accent-border: #16745455;
+      --surface-highlight: #16745410;
+      --ventus-glow: #52d2b11c;
+      --vanitas-glow: #488c9c12;
+      --roxas-glow: #6ea88912;
+    }
+    :root[data-accent="ocean"] {
+      --gold: #70d7ef;
+      --gold-text: #bfeeff;
+      --blue: #91aaff;
+      --accent-border: #91aaff55;
+      --surface-highlight: #91aaff10;
+      --ventus-glow: #45c9df2b;
+      --vanitas-glow: #3978ce24;
+      --roxas-glow: #64aaa526;
+    }
+    :root[data-theme="light"][data-accent="ocean"] {
+      --gold: #166f88;
+      --gold-text: #11576a;
+      --blue: #3f62a8;
+      --accent-border: #166f8855;
+      --surface-highlight: #166f8810;
+      --ventus-glow: #45c9df1c;
+      --vanitas-glow: #3978ce12;
+      --roxas-glow: #64aaa512;
+    }
+    :root[data-accent="sunset"] {
+      --gold: #ffad70;
+      --gold-text: #ffe0b8;
+      --blue: #ff91a5;
+      --accent-border: #ff91a555;
+      --surface-highlight: #ff91a510;
+      --ventus-glow: #ff9d542b;
+      --vanitas-glow: #d85e7224;
+      --roxas-glow: #cc6f9a26;
+    }
+    :root[data-theme="light"][data-accent="sunset"] {
+      --gold: #9b5120;
+      --gold-text: #7c401c;
+      --blue: #a83d5a;
+      --accent-border: #9b512055;
+      --surface-highlight: #9b512010;
+      --ventus-glow: #ff9d541c;
+      --vanitas-glow: #d85e7212;
+      --roxas-glow: #cc6f9a12;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      position: relative;
+      isolation: isolate;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, var(--ventus-glow), transparent 34rem),
+        radial-gradient(ellipse at 88% 18%, var(--vanitas-glow), transparent 36rem),
+        radial-gradient(ellipse at 52% 90%, var(--roxas-glow), transparent 42rem),
+        var(--page-background);
+      line-height: 1.6;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 8% 12%, #fff 55%, transparent 100%),
+        radial-gradient(1px 1px at 24% 67%, #c7dfff 55%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 43% 27%, #fff0c1 55%, transparent 100%),
+        radial-gradient(1px 1px at 62% 78%, #fff 55%, transparent 100%),
+        radial-gradient(1px 1px at 78% 39%, #d7ceff 55%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 91% 18%, #fff 55%, transparent 100%),
+        radial-gradient(ellipse at 50% 0%, #5878c01b, transparent 55%);
+      background-size: 310px 280px, 370px 330px, 430px 390px, 350px 320px, 410px 370px, 290px 270px, auto;
+      content: "";
+    }
+
+    body::after {
+      position: fixed;
+      z-index: -1;
+      top: 8vh;
+      left: 52vw;
+      width: min(76vw, 980px);
+      aspect-ratio: 1;
+      transform: translateY(-4%);
+      border: 1px solid #a9d8ff24;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%, #e8f8ff 0 5%, #8bdcff 5.3% 5.7%, transparent 6%),
+        radial-gradient(ellipse at 50% 50%, transparent 0 18%, #a9d8ff2b 18.2% 18.5%, transparent 18.8% 38%, #68b7ff26 38.2% 38.5%, transparent 38.8% 58%, #a9d8ff18 58.2% 58.5%, transparent 58.8%),
+        radial-gradient(circle at 50% 50%, #64b9ff20 0 24%, #176bbd18 38%, transparent 68%);
+      box-shadow: inset 0 0 90px #18304a22, 0 0 0 34px #a9d8ff09, 0 0 0 82px #4ba8ff10, 0 0 100px #4aabff30;
+      opacity: .72;
+      pointer-events: none;
+      content: "";
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      min-height: 68px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: .9rem;
+      font-weight: 800;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      position: relative;
+      width: 44px;
+      aspect-ratio: 1;
+      place-items: center;
+      flex: 0 0 44px;
+      border: 1px solid var(--accent-border);
+      border-radius: 50%;
+      color: var(--gold);
+      background:
+        radial-gradient(circle at 50% 50%, var(--surface-highlight), transparent 62%);
+      box-shadow: 0 8px 24px var(--shadow);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .brand-mark svg {
+      width: 32px;
+      height: 32px;
+      filter: drop-shadow(0 0 8px var(--accent-border));
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(8deg);
+      border-color: var(--gold);
+      box-shadow: 0 10px 28px var(--shadow), 0 0 18px var(--accent-border);
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 5px;
+    }
+
+    .brand-kicker {
+      color: var(--muted);
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .brand-name {
+      color: var(--ink);
+      font-size: .82rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .topbar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 18px; }
+    .topbar a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .topbar a:hover { color: var(--ink); }
+    .topbar a.live-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .topbar a.live-link::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #77d6a5;
+      box-shadow: 0 0 12px #77d6a5;
+      content: "";
+    }
+
+    .theme-toggle {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--panel-background);
+      cursor: pointer;
+    }
+
+    .theme-toggle:hover { border-color: var(--accent-border); }
+
+    .wiki-shell {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      align-items: start;
+      gap: 28px;
+      padding-top: 28px;
+    }
+
+    .wiki-sidebar {
+      position: sticky;
+      top: 20px;
+      padding: 12px 14px 18px 0;
+      border-right: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .wiki-sidebar h2 {
+      margin: 0 0 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .wiki-sidebar nav { display: grid; gap: 2px; }
+    .wiki-sidebar a {
+      padding: 6px 8px;
+      border-left: 2px solid transparent;
+      text-decoration: none;
+    }
+    .wiki-sidebar a:hover, .wiki-sidebar a[aria-current="page"] {
+      border-left-color: var(--gold);
+      color: var(--ink);
+      background: var(--surface-highlight);
+    }
+
+    .wiki-article {
+      min-width: 0;
+      padding: 0 0 36px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(220px, 310px);
+      align-items: center;
+      column-gap: 24px;
+      padding: 22px 0 38px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero .eyebrow, .hero h1, .hero p, .hero-link, .spoiler-note { grid-column: 1; }
+    .hero-art { grid-column: 2; grid-row: 1 / span 5; }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 850px;
+      margin: 10px 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .hero p { max-width: 650px; margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    .hero-art {
+      width: min(310px, 100%);
+      margin: 0 auto;
+      filter: drop-shadow(0 24px 34px #080a1b55);
+    }
+
+    .hero-art svg { display: block; width: 100%; height: auto; }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 25px;
+      padding: 10px 16px;
+      border: 1px solid #f6d88166;
+      border-radius: 999px;
+      color: var(--gold-text);
+      background: linear-gradient(120deg, #f6d88114, #a9d8ff0c);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color .2s ease, transform .2s ease, background .2s ease;
+    }
+
+    .hero-link:hover { transform: translateY(-2px); border-color: var(--gold); background: #f6d88120; }
+    .hero-link span { color: var(--blue); font-size: 1.1rem; }
+
+    .spoiler-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 8px 13px;
+      border: 1px solid #f6d88155;
+      border-radius: 999px;
+      color: var(--gold-text);
+      background: #f6d8810c;
+      font-size: .82rem;
+    }
+
+    .daily-poll {
+      margin: 24px 0 28px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-background);
+    }
+
+    .power-scale {
+      margin: 24px 0 28px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-background);
+    }
+
+    .power-scale h2 { margin: 8px 0 4px; }
+    .power-scale-intro { margin: 0 0 16px; color: var(--muted); font-size: .88rem; }
+    .power-tiers { display: grid; gap: 8px; }
+    .power-tier {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      align-items: stretch;
+      min-height: 62px;
+      border: 1px solid var(--line);
+      background: var(--surface-highlight);
+    }
+    .tier-name {
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      border-right: 1px solid var(--line);
+      color: var(--gold-text);
+      background: #f6d88112;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .tier-characters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+    }
+    .tier-characters span {
+      padding: 4px 8px;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--input-background);
+      font-size: .82rem;
+    }
+
+    .cast-lore {
+      margin: 24px 0 28px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-background);
+    }
+    .cast-lore h2 { margin: 8px 0 4px; }
+    .cast-lore-intro { margin: 0 0 16px; color: var(--muted); font-size: .88rem; }
+    .cast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .cast-entry {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-highlight);
+    }
+    .cast-entry h3 {
+      margin: 0 0 5px;
+      color: var(--gold-text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+    .cast-entry p { margin: 0; color: var(--copy); font-size: .82rem; line-height: 1.55; }
+
+    .theories {
+      margin: 24px 0 28px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-background);
+    }
+    .theories h2 { margin: 8px 0 4px; }
+    .theories-intro { margin: 0 0 16px; color: var(--muted); font-size: .88rem; }
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .theory-card {
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-highlight);
+    }
+    .theory-card h3 {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 500;
+    }
+    .confidence {
+      flex: 0 0 auto;
+      padding: 2px 7px;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      color: var(--blue);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: .68rem;
+      font-weight: 700;
+    }
+    .theory-card p { margin: 7px 0 0; color: var(--copy); font-size: .82rem; }
+    .theory-card strong { color: var(--gold-text); }
+    .theory-form {
+      margin: 0 0 12px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface-highlight);
+    }
+    .theory-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 180px;
+      gap: 8px;
+    }
+    .theory-form label { display: grid; gap: 5px; color: var(--muted); font-size: .78rem; }
+    .theory-form input, .theory-form select, .theory-form textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      outline: none;
+      color: var(--ink);
+      background: var(--input-background);
+      font-size: .86rem;
+    }
+    .theory-form textarea { min-height: 72px; resize: vertical; }
+    .theory-form input:focus, .theory-form select:focus, .theory-form textarea:focus { border-color: var(--blue); }
+    .theory-form .full-row { grid-column: 1 / -1; }
+    .theory-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+    .theory-button {
+      min-height: 36px;
+      padding: 7px 11px;
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      color: var(--ink);
+      background: var(--input-background);
+      cursor: pointer;
+    }
+    .theory-button.primary { border-color: #f6d88188; color: var(--gold-text); }
+    .theory-status { min-height: 1.5em; margin: 8px 0 0; color: var(--muted); font-size: .82rem; }
+    .community-theory { border-style: dashed; }
+    .community-theory h3 { color: var(--gold-text); }
+    .community-theory > .theory-button { margin-top: 10px; }
+
+    .daily-poll h2 { margin: 8px 0; font-size: clamp(1.5rem, 4vw, 2rem); }
+    .poll-caption, .poll-status { color: var(--muted); font-size: .9rem; }
+    .poll-caption { margin: 0 0 18px; }
+    .poll-options { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .poll-choice {
+      padding: 9px 13px;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--surface-highlight);
+      cursor: pointer;
+    }
+
+    .poll-choice:hover:not(:disabled), .poll-choice:focus-visible {
+      border-color: var(--blue);
+      outline: 2px solid transparent;
+      background: var(--surface-highlight);
+    }
+
+    .poll-choice:disabled { cursor: default; opacity: .8; }
+    .poll-choice[aria-pressed="true"] { border-color: var(--gold); color: var(--gold-text); }
+    .poll-count { display: inline-block; margin-left: 7px; opacity: .72; font-variant-numeric: tablining-nums; }
+    .poll-status { min-height: 1.5em; margin: 14px 0 0; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 30px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-background);
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .filter {
+      padding: 8px 13px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .filter:hover, .filter[aria-pressed="true"] {
+      border-color: var(--accent-border);
+      color: var(--ink);
+      background: var(--surface-highlight);
+    }
+
+    .search {
+      width: min(260px, 100%);
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      color: var(--ink);
+      background: var(--input-background);
+    }
+
+    .search:focus { border-color: var(--blue); }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 22px;
+      padding: 4px 0 60px 30px;
+    }
+
+    .timeline::before {
+      position: absolute;
+      top: 0;
+      bottom: 60px;
+      left: 8px;
+      width: 1px;
+      background: linear-gradient(var(--gold), #a9d8ff44 70%, transparent);
+      content: "";
+    }
+
+    .story-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(210px, .75fr) 1.25fr;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--card-background);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .story-card:hover { transform: translateY(-2px); border-color: #ffffff55; }
+    .story-card[hidden] { display: none; }
+
+    .story-card::before {
+      position: absolute;
+      top: 27px;
+      left: -29px;
+      z-index: 1;
+      width: 14px;
+      height: 14px;
+      border: 3px solid var(--page-background);
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 1px #f6d88166;
+      content: "";
+    }
+
+    .art {
+      position: relative;
+      display: grid;
+      min-height: 230px;
+      overflow: hidden;
+      place-items: center;
+      isolation: isolate;
+      background: var(--scene, linear-gradient(145deg, #29486c, #5d4977 55%, #c47e73));
+    }
+
+    .art::before {
+      position: absolute;
+      z-index: 1;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      aspect-ratio: 1;
+      border: 1px solid #fff8;
+      border-radius: 50% 50% 50% 12%;
+      background: #10132955;
+      box-shadow: inset 0 0 18px #a9d8ff22, 0 8px 24px #080a1b44;
+      content: "";
+      transform: rotate(45deg);
+      pointer-events: none;
+      backdrop-filter: blur(4px);
+    }
+
+    .art > svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transition: transform .55s cubic-bezier(.2,.75,.25,1), filter .55s ease;
+    }
+
+    .story-card:hover .art > svg { transform: scale(1.035); filter: saturate(1.06) contrast(1.03); }
+
+    .art::after {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 55%, #10132966),
+        radial-gradient(circle at 50% 35%, transparent 20%, #10132922 100%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .art-label {
+      align-self: end;
+      margin: 0 12px 12px;
+      padding: 5px 9px;
+      border: 1px solid #ffffff44;
+      border-radius: 8px;
+      color: #fff;
+      background: #101329aa;
+      font-size: .7rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .story-copy { padding: 25px clamp(20px, 4vw, 36px) 28px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: .78rem; }
+
+    .tag {
+      padding: 3px 8px;
+      border: 1px solid #a9d8ff44;
+      border-radius: 999px;
+      color: var(--blue);
+      font-size: .72rem;
+    }
+
+    h2 { margin: 11px 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 500; line-height: 1.2; }
+    .story-copy p { margin: 0; color: var(--copy); }
+
+    .story-copy details { margin-top: 15px; color: var(--muted); font-size: .88rem; }
+    .story-copy summary { width: fit-content; color: var(--gold); cursor: pointer; }
+    .story-copy details p { margin-top: 8px; color: var(--muted); }
+
+    .empty-state { display: none; padding: 28px; color: var(--muted); text-align: center; }
+    .empty-state.visible { display: block; }
+
+    footer { padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    footer p { margin: 5px 0; }
+
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .topbar { flex-wrap: wrap; padding-block: 16px; }
+      .topbar nav { width: 100%; gap: 14px; }
+      .wiki-shell { grid-template-columns: 1fr; gap: 12px; padding-top: 14px; }
+      .wiki-sidebar {
+        position: static;
+        padding: 10px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .wiki-sidebar nav { display: flex; flex-wrap: wrap; }
+      .wiki-sidebar h2 { margin-bottom: 4px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { grid-column: 1; grid-row: auto; width: min(260px, 82vw); margin: 18px auto 0; }
+      .hero .eyebrow, .hero h1, .hero p, .hero-link, .spoiler-note { grid-column: 1; }
+      .hero { padding-top: 64px; }
+      .power-scale { padding: 14px; }
+      .power-tier { grid-template-columns: 82px minmax(0, 1fr); }
+      .tier-characters { padding: 8px; }
+      .cast-lore { padding: 14px; }
+      .cast-grid { grid-template-columns: 1fr; }
+      .theories { padding: 14px; }
+      .theory-grid { grid-template-columns: 1fr; }
+      .theory-form-grid { grid-template-columns: 1fr; }
+      .controls { align-items: stretch; }
+      .search { width: 100%; }
+      .story-card { grid-template-columns: 1fr; }
+      .art { min-height: 190px; }
+      .timeline { padding-left: 24px; }
+      .timeline::before { left: 5px; }
+      .story-card::before { left: -25px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    body {
+      background:
+        radial-gradient(ellipse at 82% 22%, #56b5e526, transparent 38rem),
+        radial-gradient(ellipse at 15% 76%, #188bd32b, transparent 40rem),
+        linear-gradient(160deg, #081a32 0%, #0b2d50 52%, #081629 100%);
+    }
+
+    :root[data-theme="light"] body::before {
+      background-image:
+        radial-gradient(1px 1px at 8% 12%, #59749c 55%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 43% 27%, #a66d35 55%, transparent 100%),
+        radial-gradient(1px 1px at 78% 39%, #6f5aa6 55%, transparent 100%);
+      opacity: .08;
+    }
+
+    :root[data-theme="light"] body::after {
+      border-color: #7454bf20;
+      background:
+        radial-gradient(circle at 50% 50%, #fffaff 0 5%, #d7c6f4 5.3% 5.7%, transparent 6%),
+        radial-gradient(ellipse at 50% 50%, transparent 0 18%, #9a7bdc26 18.2% 18.5%, transparent 18.8% 38%, #7356bd20 38.2% 38.5%, transparent 38.8% 58%, #b39be51a 58.2% 58.5%, transparent 58.8%),
+        radial-gradient(circle at 50% 50%, #b49ce526 0 24%, #7454bf12 38%, transparent 68%);
+      box-shadow: inset 0 0 90px #39245c12, 0 0 0 34px #7454bf08, 0 0 0 82px #7454bf08, 0 0 100px #7454bf14;
+      opacity: .08;
+    }
+
+    :root[data-theme="light"] body {
+      background:
+        radial-gradient(ellipse at 82% 22%, #9a7bdc18, transparent 38rem),
+        radial-gradient(ellipse at 15% 76%, #7454bf16, transparent 40rem),
+        linear-gradient(160deg, #f8f4ff 0%, #eee8f8 52%, #f4effb 100%);
+    }
+
+    .topbar {
+      position: relative;
+      z-index: 2;
+      min-height: 76px;
+      border-bottom-color: var(--line);
+    }
+
+    .brand-mark {
+      border-color: var(--gold);
+      background:
+        radial-gradient(circle at 50% 50%, var(--surface-highlight), transparent 62%);
+      box-shadow: 0 8px 24px var(--shadow), 0 0 18px var(--accent-border);
+    }
+
+    .topbar nav { gap: 8px; }
+    .topbar nav a:not(.brand) {
+      padding: 8px 11px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .topbar nav a:hover {
+      border-color: var(--line);
+      background: var(--surface-highlight);
+    }
+
+    .theme-toggle {
+      border-color: var(--accent-border);
+      background: var(--panel-background);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); }
+    .accent-picker {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--panel-background);
+      cursor: pointer;
+    }
+
+    .wiki-shell { gap: 32px; padding-top: 24px; }
+    .wiki-sidebar {
+      top: 16px;
+      padding: 16px 14px 18px 0;
+      border-right: 0;
+    }
+    .wiki-sidebar h2 { color: var(--gold); }
+    .wiki-sidebar a {
+      border-radius: 0 9px 9px 0;
+      padding: 8px 10px;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 8px 0 24px;
+      padding: clamp(32px, 5vw, 58px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 82% 35%, #73b9eb1a, transparent 38%),
+        linear-gradient(130deg, var(--panel-background), var(--panel));
+      box-shadow: 0 24px 70px var(--shadow);
+    }
+    .hero::after {
+      position: absolute;
+      right: -85px;
+      bottom: -180px;
+      width: 350px;
+      aspect-ratio: 1;
+      border: 1px solid #9bdcff22;
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px #9bdcff08, 0 0 0 56px #f3cb7808;
+      content: "";
+      pointer-events: none;
+    }
+    .hero h1 {
+      background: linear-gradient(100deg, var(--ink) 15%, var(--gold-text) 72%, var(--blue));
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-art { filter: drop-shadow(0 24px 38px #050a1f88); }
+    .hero-link { border-radius: 999px; box-shadow: 0 10px 28px #f3cb7810; }
+    .spoiler-note { border-radius: 999px; }
+
+    .soundtrack-player {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 24px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel-background);
+      box-shadow: 0 16px 48px var(--shadow);
+    }
+    .soundtrack-player h2 { margin: 0; }
+    .soundtrack-player p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .soundtrack-player iframe { display: block; width: 100%; height: 175px; border: 0; border-radius: 12px; }
+
+    .power-scale, .cast-lore, .theories, .daily-poll, .controls {
+      border-color: var(--line);
+      border-radius: 20px;
+      background: var(--panel-background);
+      box-shadow: 0 16px 48px var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    .power-scale, .cast-lore, .theories, .daily-poll { padding: clamp(18px, 3vw, 26px); }
+    .power-tier, .cast-entry, .theory-card, .theory-form {
+      border-color: var(--line);
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--surface-highlight), transparent 80%);
+    }
+    .tier-name { border-radius: 11px 0 0 11px; }
+    .tier-characters span, .confidence, .tag { border-color: var(--accent-border); }
+    .cast-entry, .theory-card { transition: border-color .2s ease, transform .2s ease, background .2s ease; }
+    .cast-entry:hover, .theory-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      background-color: var(--surface-highlight);
+    }
+
+    .controls { margin-bottom: 24px; padding: 10px 12px; }
+    .filter { transition: color .2s ease, background .2s ease, border-color .2s ease; }
+    .search { border-radius: 999px; }
+    .story-card {
+      border-color: var(--line);
+      border-radius: 20px;
+      box-shadow: 0 18px 52px var(--shadow);
+    }
+    .story-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 24px 60px var(--shadow);
+    }
+    .story-card::before { box-shadow: 0 0 0 4px var(--page-background), 0 0 0 5px #f3cb7866; }
+    .story-copy { padding: clamp(22px, 4vw, 38px); }
+    .art-label { border-radius: 999px; }
+    .poll-choice, .theory-button { transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .poll-choice:hover:not(:disabled), .theory-button:hover { transform: translateY(-1px); }
+    .empty-state { border-radius: 16px; }
+    footer { border-top-color: var(--line); }
+
+    @media (max-width: 680px) {
+      .hero { border-radius: 22px; padding: 28px 22px; }
+      .topbar nav { gap: 4px; }
+      .topbar nav a:not(.brand) { padding: 7px 9px; }
+      .wiki-sidebar { padding: 10px 0; }
+      .accent-picker, .theme-toggle { min-height: 38px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="Kingdom Hearts Story Archive home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-opacity=".38" stroke-width="1"/>
+          <ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(-38 24 24)" stroke="currentColor" stroke-opacity=".72" stroke-width="1"/>
+          <ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(38 24 24)" stroke="currentColor" stroke-opacity=".72" stroke-width="1"/>
+          <path d="M24 7.5 28.2 19 40.5 24 28.2 29 24 40.5 19.8 29 7.5 24 19.8 19 24 7.5Z" fill="currentColor"/>
+          <circle cx="24" cy="24" r="5.2" fill="var(--panel-background)" stroke="var(--gold)" stroke-width="1"/>
+          <circle cx="24" cy="24" r="1.7" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-kicker">Kingdom Hearts</span>
+        <strong class="brand-name">Story Archive</strong>
+      </span>
+    </a>
+    <nav aria-label="Page navigation">
+      <a href="#page-title" aria-current="page">Article</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#power-scale">Power scale</a>
+      <a href="#cast-lore">Cast lore</a>
+      <a href="#theories">Theories</a>
+      <a href="community-wiki/">Community</a>
+      <select class="accent-picker" id="accent-picker" aria-label="Accent color palette">
+        <option value="classic">Classic</option>
+        <option value="violet">Amethyst</option>
+        <option value="rose">Rose</option>
+        <option value="mint">Mint</option>
+        <option value="ocean">Ocean</option>
+        <option value="sunset">Sunset</option>
+      </select>
+      <button class="theme-toggle" id="theme-toggle" type="button">Switch to light mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap wiki-shell">
+      <aside class="wiki-sidebar" aria-label="Wiki navigation">
+        <h2>Navigation</h2>
+        <nav>
+          <a href="#" aria-current="page">Main page</a>
+          <a href="#timeline">Story timeline</a>
+          <a href="#power-scale">Power scale</a>
+          <a href="#cast-lore">Cast lore</a>
+          <a href="#daily-poll">Daily poll</a>
+          <a href="community-wiki/">Community wiki</a>
+        </nav>
+        <h2 style="margin-top: 18px;">Browse</h2>
+        <nav>
+          <a href="#" data-filter-link="all">All stories</a>
+          <a href="#" data-filter-link="saga">Dark Seeker Saga</a>
+          <a href="#" data-filter-link="side">Side stories</a>
+        </nav>
+      </aside>
+      <div class="wiki-article">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow">A story-first guide</div>
+      <h1 id="page-title">One heart.<br>Many worlds.</h1>
+      <p>Follow the connected stories, friendships, and turning points across the Kingdom Hearts games. No combat guides or collectibles—just the narrative.</p>
+      <div class="hero-art" role="img" aria-label="Original artwork: a luminous connected heart suspended among stars">
+        <svg viewBox="0 0 520 290" aria-hidden="true">
+          <defs>
+            <radialGradient id="heroAura">
+              <stop stop-color="#fff1b8" stop-opacity=".9"/>
+              <stop offset=".38" stop-color="#b9ddff" stop-opacity=".28"/>
+              <stop offset="1" stop-color="#6c73bd" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="heroHeart" x1=".15" y1=".1" x2=".85" y2=".9">
+              <stop stop-color="#fff1b8"/>
+              <stop offset=".46" stop-color="#d7b0cc"/>
+              <stop offset="1" stop-color="#79aeda"/>
+            </linearGradient>
+            <filter id="heroGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="7" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <ellipse cx="260" cy="145" rx="205" ry="130" fill="url(#heroAura)"/>
+          <g fill="#f8f5ff">
+            <circle cx="86" cy="74" r="2"/><circle cx="126" cy="196" r="1.5"/>
+            <circle cx="174" cy="44" r="1.5"/><circle cx="348" cy="54" r="2"/>
+            <circle cx="414" cy="118" r="1.5"/><circle cx="458" cy="190" r="2"/>
+            <circle cx="64" cy="156" r="1"/><circle cx="388" cy="224" r="1"/>
+          </g>
+          <g fill="none" stroke="#dcecff" stroke-opacity=".22">
+            <ellipse cx="260" cy="145" rx="168" ry="92" transform="rotate(-12 260 145)"/>
+            <ellipse cx="260" cy="145" rx="168" ry="92" transform="rotate(52 260 145)"/>
+          </g>
+          <g filter="url(#heroGlow)">
+            <path d="M260 217C217 183 165 155 169 106c3-43 61-53 91-16 30-37 88-27 91 16 4 49-48 77-91 111Z" fill="url(#heroHeart)" fill-opacity=".88" stroke="#fff4c7" stroke-width="3"/>
+            <path d="M260 208v-43" stroke="#fff7dc" stroke-width="5" stroke-linecap="round"/>
+            <path d="M260 170l-13-20m13 20 17-20" fill="none" stroke="#fff7dc" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <path d="M260 40v24M248 52h24" stroke="#fff1b8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <a class="hero-link" href="community-wiki/">Visit the community wiki <span aria-hidden="true">→</span></a>
+      <div class="spoiler-note"><span aria-hidden="true">◉</span> Spoilers for every listed game</div>
+    </section>
+
+    <section class="soundtrack-player" aria-labelledby="soundtrack-title">
+      <div>
+        <p class="eyebrow">Official soundtrack · Yoko Shimomura</p>
+        <h2 id="soundtrack-title">Rage Awakened</h2>
+      </div>
+      <iframe
+        title="Apple Music player for Rage Awakened by Yoko Shimomura"
+        src="https://embed.music.apple.com/us/album/rage-awakened/1669111674?i=1669117209"
+        width="100%"
+        height="175"
+        loading="lazy"
+        allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"></iframe>
+      <p>If the player does not load, <a href="https://music.apple.com/us/album/rage-awakened/1669111674?i=1669117209" target="_blank" rel="noopener noreferrer">open Rage Awakened on Apple Music</a>.</p>
+    </section>
+
+    <section class="power-scale" id="power-scale" aria-labelledby="power-scale-title">
+      <p class="eyebrow">Community reference</p>
+      <h2 id="power-scale-title">Power scale</h2>
+      <p class="power-scale-intro">A subjective, story-based ranking of major characters. Forms, equipment, versions, and specific feats can change an individual matchup.</p>
+      <div class="power-tiers" role="list" aria-label="Kingdom Hearts character power tiers">
+        <div class="power-tier" role="listitem">
+          <div class="tier-name">S</div>
+          <div class="tier-characters">
+            <span>Sora</span><span>Riku</span><span>Aqua</span><span>Master Xehanort</span><span>Terra-Xehanort</span>
+          </div>
+        </div>
+        <div class="power-tier" role="listitem">
+          <div class="tier-name">A</div>
+          <div class="tier-characters">
+            <span>Ventus</span><span>Terra</span><span>Roxas</span><span>Axel / Lea</span><span>Vanitas</span><span>Saïx</span>
+          </div>
+        </div>
+        <div class="power-tier" role="listitem">
+          <div class="tier-name">B</div>
+          <div class="tier-characters">
+            <span>Xion</span><span>Kairi</span><span>Naminé</span><span>Luxord</span><span>Xigbar</span><span>Marluxia</span>
+          </div>
+        </div>
+        <div class="power-tier" role="listitem">
+          <div class="tier-name">C</div>
+          <div class="tier-characters">
+            <span>Mickey</span><span>Donald</span><span>Goofy</span><span>Eraqus</span>
+          </div>
+        </div>
+        <div class="power-tier" role="listitem">
+          <div class="tier-name">D · Lower Wielders</div>
+          <div class="tier-characters">
+            <span>Strelitzia</span><span>The Player</span><span>Ephemer</span><span>Skuld</span><span>Brain</span><span>Ava</span><span>Ira</span><span>Aced</span><span>Invi</span><span>Gula</span><span>Hermod</span><span>Bragi</span><span>Urd</span><span>Vor</span><span>Chirithy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cast-lore" id="cast-lore" aria-labelledby="cast-lore-title">
+      <p class="eyebrow">Character archive</p>
+      <h2 id="cast-lore-title">Cast lore</h2>
+      <p class="cast-lore-intro">Key relationships, identities, and turning points across the wider cast.</p>
+      <div class="cast-grid">
+        <article class="cast-entry"><h3>Sora</h3><p>A cheerful Keyblade wielder whose heart has linked him to Roxas, Ventus, and countless friends. His strongest weapon is the willingness to risk himself for others.</p></article>
+        <article class="cast-entry"><h3>Riku</h3><p>Once tempted by darkness, Riku learned to accept both light and shadow within himself. He becomes Sora's anchor, a Keyblade Master, and a defender of worlds.</p></article>
+        <article class="cast-entry"><h3>Kairi</h3><p>A Princess of Heart raised on Destiny Islands who has been separated from Sora but never lost her resolve. Her later training turns memories of friendship into a path to action.</p></article>
+        <article class="cast-entry"><h3>Roxas</h3><p>Sora's Nobody spent a summer with Axel and Xion, unknowingly searching for the identity and life taken from him. His heart eventually reunites with Sora while remaining a distinct person.</p></article>
+        <article class="cast-entry"><h3>Xion</h3><p>A replica formed through Sora's memories who develops an independent identity through Roxas and Axel. She is neither a simple copy nor merely a puppet of the Organization.</p></article>
+        <article class="cast-entry"><h3>Axel / Lea</h3><p>Axel once served as Xion and Roxas's friend within Organization XIII. Returned to human form as Lea, he becomes a Keyblade wielder determined to protect those bonds.</p></article>
+        <article class="cast-entry"><h3>Ventus</h3><p>The youngest of the Wayfinder trio had his darkness extracted and hid his fractured heart inside Sora. His recovery depends on friendship, memory, and a life shared between hearts.</p></article>
+        <article class="cast-entry"><h3>Aqua</h3><p>A disciplined Master who gives herself to protect her friends. Her long imprisonment in the Realm of Darkness turns endurance into one of her defining powers.</p></article>
+        <article class="cast-entry"><h3>Terra</h3><p>Terra feared that darkness within him made him unworthy, allowing Xehanort to exploit that doubt. Even after possession, his will remained strong enough to resist.</p></article>
+        <article class="cast-entry"><h3>Vanitas</h3><p>Ventus's extracted darkness, created to be used as an instrument of the χ-blade. His hatred challenges whether light and darkness can ever be fully separated.</p></article>
+        <article class="cast-entry"><h3>Xehanort</h3><p>In Dark Road, the young Xehanort leaves Scala ad Caelum with Eraqus and classmate wielders to study the darkness that claims their companions. His later quest to understand darkness, master time, and orchestrate the χ-blade makes him the central architect of the Dark Seeker Saga.</p></article>
+        <article class="cast-entry"><h3>Ansem, Seeker of Darkness</h3><p>Terranort's heartless carried Xehanort's ambition into the first Kingdom Hearts conflict. It deceived Riku and manipulated the search for Kingdom Hearts.</p></article>
+        <article class="cast-entry"><h3>Saïx / Isa</h3><p>Isa pursued reunion with Lea through ruthless Organization XIII orders. As a human again, his guilt and loyalty force him to decide who he wants to be.</p></article>
+        <article class="cast-entry"><h3>Xemnas</h3><p>The Nobody of Ansem's apprentice Terranort, Xemnas led the second Organization as it gathered hearts for Kingdom Hearts while hiding its dependence on an incomplete plan.</p></article>
+        <article class="cast-entry"><h3>Naminé</h3><p>A Nobody born when Kairi's heart escaped Sora. Able to alter memories, she uses that unusual power cautiously and accepts responsibility for the damage she caused.</p></article>
+        <article class="cast-entry"><h3>Strelitzia</h3><p>In Union χ, Strelitzia is a new Union leader candidate and Lauriam's sister who hopes to create a peaceful future. Vanitas kills her during the Keyblade War, but she later escapes her intended afterlife and tries to guide Sora toward Quadratum.</p></article>
+        <article class="cast-entry"><h3>Luxord</h3><p>An Organization XIII Gambler who uses cards and chance to control uncertain battles. His apparent amusement rarely reveals his true motives clearly.</p></article>
+        <article class="cast-entry"><h3>Marluxia</h3><p>The lord of Castle Oblivion schemed to control Sora and obtain the Organization's power. His manipulation of Naminé ultimately exposed him to the castle's hidden conflicts.</p></article>
+        <article class="cast-entry"><h3>Eraqus</h3><p>Dark Road follows Eraqus as young Xehanort's closest friend and partner, investigating missing wielders while opposing Xehanort's growing fatalism. He later becomes a Keyblade Master who raises Terra, Aqua, and Ventus like a family.</p></article>
+        <article class="cast-entry"><h3>Ephemer</h3><p>An ambitious Union χ wielder who befriends the Player and helps uncover the Foretellers' secrets. He survives into the ages after the War and becomes a founder of Scala ad Caelum.</p></article>
+        <article class="cast-entry"><h3>Skuld</h3><p>A quick-thinking Union χ wielder and Ephemer's ally who confronts the Foretellers' prophecy. After the War, she searches for her scattered friends while her Chirithy remembers what time has tried to erase.</p></article>
+        <article class="cast-entry"><h3>Brain</h3><p>The tactician of Union χ's surviving union leaders uses lost-era knowledge and a watchful record of possible futures. His plans help preserve the people scattered after the War and lead toward the events of Dark Road.</p></article>
+        <article class="cast-entry"><h3>Chirithy</h3><p>A wielder's dream companion created to guide and protect their heart. Chirithies carry the Union leaders through visions and survive in different forms across Union χ and later eras.</p></article>
+        <article class="cast-entry"><h3>The Master of Masters</h3><p>Union χ's enigmatic founder gives each Foreteller a role and entrusts Luxu with a forbidden eye and future box. His prophecy, disappearances, and contradictions obscure whether he seeks salvation or conflict.</p></article>
+        <article class="cast-entry"><h3>Luxu / The Mysterious Figure</h3><p>The sixth apprentice in Union χ accepts the Master of Masters' assignment to observe history and pass his role between chosen vessels. His modern incarnation, Xigbar, remembers distant plans while disguising his age and motives.</p></article>
+        <article class="cast-entry"><h3>Ira</h3><p>Leader of the Unicornis Union in Union χ, Ira follows the Master's instructions and argues for unity during the growing conflict. His loyalties place him at odds with his fellow Foretellers.</p></article>
+        <article class="cast-entry"><h3>Aced</h3><p>The forceful leader of the Ursus Union believes the strongest must act before weakness destroys the world. His clash with Ira and the prophecy drives much of the Foretellers' division.</p></article>
+        <article class="cast-entry"><h3>Invi</h3><p>Leader of the Anguis Union, Invi acts as a restrained observer who tries to prevent the others from rushing into disaster. She understands more of the Master's design than she reveals.</p></article>
+        <article class="cast-entry"><h3>Gula</h3><p>Leader of the Leopardos Union in Union χ, Gula seeks the lost "traitor" foretold among the five leaders. His investigation brings him closer to the truth behind the world's coming War.</p></article>
+        <article class="cast-entry"><h3>Ava</h3><p>Leader of the Vulpes Union and keeper of the Master's secret Dandelion list. She recruits new Union leaders to preserve life beyond the Keyblade War, even when it means defying Luxu and the others.</p></article>
+        <article class="cast-entry"><h3>Lauriam / Marluxia</h3><p>In Union χ, Lauriam searches for Strelitzia after her disappearance and becomes the leader who seeks answers for her fate. His Dandelion path and later reincarnation connect him to Marluxia.</p></article>
+        <article class="cast-entry"><h3>Elrena / Larxene</h3><p>Elrena survives the ancient Union era and carries a fierce determination through her subsequent reincarnation as Larxene. Her second life leads back to the Organization and new forms of rivalry and loyalty.</p></article>
+        <article class="cast-entry"><h3>Hermod</h3><p>A classmate of young Xehanort in Dark Road who leaves Scala ad Caelum on the search for missing wielders. Hermod's investigations reveal that the missing students may be victims of a wider time-linked conspiracy.</p></article>
+        <article class="cast-entry"><h3>Bragi</h3><p>One of Xehanort and Eraqus's Dark Road classmates whose disappearance and memory loss expose the danger surrounding lost wielders. He is later seen as part of the ancient origins of future Organization members.</p></article>
+        <article class="cast-entry"><h3>Urd</h3><p>A skilled classmate in Dark Road whose encounter with the hidden past places her beyond the normal life of a Scala ad Caelum student. Her arc deepens the uncertainty around the experiment on the missing young wielders.</p></article>
+        <article class="cast-entry"><h3>Vor</h3><p>A Dark Road student whose fate becomes entangled with Xehanort's first encounters with darkness and time. Her presence reflects the widening cost of the search for lost Keyblade wielders.</p></article>
+        <article class="cast-entry"><h3>King Mickey</h3><p>A modest king with exceptional resolve and a Master Keyblade. Mickey supports Sora and Riku while investigating the oldest mysteries surrounding hearts and lost wielders.</p></article>
+        <article class="cast-entry"><h3>Donald &amp; Goofy</h3><p>King Mickey's loyal companions join Sora because of friendship and duty. Donald provides hard-working magic while Goofy anchors the party with patience and optimism.</p></article>
+      </div>
+    </section>
+
+    <section class="theories" id="theories" aria-labelledby="theories-title">
+      <p class="eyebrow">Community speculation</p>
+      <h2 id="theories-title">Theories</h2>
+      <p class="theories-intro">Popular interpretations of unresolved clues. These ideas are not confirmed canon and may conflict with future games. New theories are shared when the live community service is connected; otherwise they stay in this browser.</p>
+      <details class="theory-form">
+        <summary>Create a theory</summary>
+        <form id="theory-form">
+          <div class="theory-form-grid">
+            <label>Title
+              <input id="theory-title" name="title" maxlength="100" required placeholder="What might happen?">
+            </label>
+            <label>Confidence
+              <select id="theory-confidence" name="confidence">
+                <option>Speculative</option>
+                <option>Possible</option>
+                <option>Likely</option>
+                <option>Unconfirmed</option>
+              </select>
+            </label>
+            <label class="full-row">Evidence
+              <textarea id="theory-evidence" name="evidence" maxlength="600" required placeholder="Which clues support this theory?"></textarea>
+            </label>
+            <label class="full-row">Counterpoint or unknown
+              <textarea id="theory-counterpoint" name="counterpoint" maxlength="600" required placeholder="What could disprove it or remain unresolved?"></textarea>
+            </label>
+          </div>
+          <div class="theory-actions">
+            <button class="theory-button" type="reset">Clear</button>
+            <button class="theory-button primary" type="submit">Save theory</button>
+          </div>
+          <p class="theory-status" id="theory-status" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+      <div class="theory-grid">
+        <article class="theory-card">
+          <h3>Sora will find Strelitzia in Quadratum <span class="confidence">Likely</span></h3>
+          <p><strong>Evidence:</strong> Strelitzia recognizes Sora and promises to guide him after he arrives in the afterlife-like world of Quadratum.</p>
+          <p><strong>Unknown:</strong> Whether she can remain with him, return to her original life, or is linked to a larger reconstruction of lost Union-era hearts.</p>
+        </article>
+        <article class="theory-card">
+          <h3>Luxu's final role is to reveal the Master of Masters <span class="confidence">Speculative</span></h3>
+          <p><strong>Evidence:</strong> Luxu was assigned to inherit a role across many generations and to preserve the Master's eye, while Xigbar's memories continue into the present.</p>
+          <p><strong>Counterpoint:</strong> Luxu may have independent aims or be following a plan that requires him to remain hidden rather than expose the Master directly.</p>
+        </article>
+        <article class="theory-card">
+          <h3>The Foretellers were also reincarnated <span class="confidence">Unconfirmed</span></h3>
+          <p><strong>Evidence:</strong> Union χ established that Union leaders can return through reincarnation, and some later names closely mirror ancient counterparts.</p>
+          <p><strong>Counterpoint:</strong> Lauriam and Elrena are the clearest examples so far; no confirmed modern reincarnations have been established for every Foreteller.</p>
+        </article>
+        <article class="theory-card">
+          <h3>Dark Road's missing students are prototypes for the present <span class="confidence">Speculative</span></h3>
+          <p><strong>Evidence:</strong> Bragi, Hermod, Urd, and Vor vanish under impossible circumstances connected to Xehanort's experiments and the passage of time.</p>
+          <p><strong>Unknown:</strong> Their fate may explain lost data, time manipulation, or the origins of later Organization members rather than direct reincarnation.</p>
+        </article>
+        <article class="theory-card">
+          <h3>Ava will become central to Sora's next path <span class="confidence">Possible</span></h3>
+          <p><strong>Evidence:</strong> Ava protected the Dandelions and gathered Union leaders for life beyond the War, making her a natural bridge between ancient and modern survivors.</p>
+          <p><strong>Unknown:</strong> The series has not confirmed whether Ava survived in a recognizable form or can act directly in the Quadratum storyline.</p>
+        </article>
+        <article class="theory-card">
+          <h3>The next saga will unite hearts across multiple realities <span class="confidence">Likely</span></h3>
+          <p><strong>Evidence:</strong> Kingdom Hearts now spans dreams, digital worlds, dreamsleep, replicas, reincarnation, fiction-like worlds, and the reality beyond Daybreak Town.</p>
+          <p><strong>Counterpoint:</strong> Alternate worlds may be separate states of fiction or afterlife rather than a simple multiverse; the same people could be connected through hearts alone.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="daily-poll" id="daily-poll" aria-labelledby="poll-title">
+      <p class="eyebrow">Daily community poll</p>
+      <h2 id="poll-title"></h2>
+      <p class="poll-caption" id="poll-caption"></p>
+      <div class="poll-options" id="poll-options" role="group" aria-labelledby="poll-title"></div>
+      <p class="poll-status" id="poll-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="timeline" aria-label="Chronological story timeline">
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Filter story entries">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All stories</button>
+          <button class="filter" type="button" data-filter="saga" aria-pressed="false">Dark Seeker Saga</button>
+          <button class="filter" type="button" data-filter="side" aria-pressed="false">Side stories</button>
+        </div>
+        <label>
+          <span class="visually-hidden" hidden>Search story entries</span>
+          <input class="search" id="story-search" type="search" placeholder="Search stories…" aria-label="Search story entries">
+        </label>
+      </div>
+
+      <div class="timeline" id="story-list">
+        <article class="story-card" data-category="saga" data-search="union x union cross chi wielders foretellers book of prophecies keyblade war">
+          <div class="art" role="img" aria-label="Original illustration: a starry sky over a distant horizon">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene1" x2="0" y2="1"><stop stop-color="#293d68"/><stop offset=".62" stop-color="#75628b"/><stop offset="1" stop-color="#ecc58b"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene1)"/>
+              <g fill="#fff" opacity=".75"><circle cx="70" cy="55" r="2"/><circle cx="150" cy="92" r="2"/><circle cx="255" cy="44" r="3"/><circle cx="430" cy="73" r="2"/><circle cx="550" cy="38" r="2"/><circle cx="590" cy="130" r="3"/></g>
+              <path d="M0 295 Q130 220 250 275 T640 250 V360 H0Z" fill="#171a38"/>
+              <path d="M300 360V185l20-30 20 30v175M320 155l-16-70h32z" fill="#101329"/>
+              <circle cx="320" cy="155" r="12" fill="#ffe3a3" opacity=".9"/>
+            </svg>
+            <span class="art-label">Original artwork · Union χ</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Dark Seeker Saga</span><span>Union χ</span></div>
+            <h2>The ancient Keyblade war</h2>
+            <p>In the age of the Foretellers, the Player, Ephemer, Skuld, and Chirithies explore Daybreak Town while Ira, Aced, Invi, Gula, Ava, and the Dandelion leaders interpret the Master of Masters' prophecy. The Union leaders, Strelitzia, Lauriam, and the mysterious Luxu uncover betrayal before the Keyblade War scatters their hearts into different futures.</p>
+            <details><summary>Why it matters</summary><p>Union χ reveals why Luxu watches history, how the Foretellers divided their groups, and how ancient wielders become distant influences on the modern saga.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="saga" data-search="dark road xehanort eraqus young scala ad caelum">
+          <div class="art" role="img" aria-label="Original illustration: a dusky sky over a distant city">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene2" x2="0" y2="1"><stop stop-color="#273558"/><stop offset=".65" stop-color="#6d7397"/><stop offset="1" stop-color="#d2a683"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene2)"/>
+              <circle cx="510" cy="92" r="54" fill="#f3d49a" opacity=".28"/>
+              <g fill="#191d38"><path d="M0 310V205h54v105M68 310V150h76v160M158 310V230h64v80M236 310V128h82v182M332 310V190h70v120M416 310V165h92v145M522 310V215h118v95"/></g>
+              <path d="M277 128V78h8v50M283 78h26v8h-26M277 78l16-28 16 28" fill="#191d38"/>
+              <path d="M0 310h640v50H0z" fill="#11152d"/>
+            </svg>
+            <span class="art-label">Original artwork · Dark Road</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Dark Seeker Saga</span><span>Dark Road</span></div>
+            <h2>The making of Master Xehanort</h2>
+            <p>Young Xehanort leaves Scala ad Caelum with Eraqus and classmates including Bragi, Hermod, Urd, and Vor to investigate disappearing Keyblade wielders. Their search exposes dangerous experiments, fractured destinies, and the possibility of controlling time, turning Xehanort toward darkness and Eraqus toward the light.</p>
+            <details><summary>Why it matters</summary><p>Dark Road shows how Xehanort and Eraqus became opposing Masters and connects lost Union-era bloodlines and experiments to the future saga.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="saga" data-search="birth by sleep ventus aqua terra xehanort wayfinder">
+          <div class="art" role="img" aria-label="Original illustration: a glowing moon above a distant horizon">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene3" x2="0" y2="1"><stop stop-color="#233b6e"/><stop offset=".62" stop-color="#72558a"/><stop offset="1" stop-color="#d89c85"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene3)"/>
+              <circle cx="320" cy="118" r="72" fill="#ffeab7" opacity=".9"/>
+              <circle cx="320" cy="118" r="92" fill="none" stroke="#ffeab7" stroke-width="2" opacity=".25"/>
+              <g fill="#18203a"><circle cx="235" cy="238" r="24"/><circle cx="320" cy="220" r="27"/><circle cx="405" cy="238" r="24"/><path d="M205 360l30-120h0l30 120M290 360l30-138h0l30 138M375 360l30-120h0l30 120"/></g>
+            </svg>
+            <span class="art-label">Original artwork · Birth by Sleep</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Dark Seeker Saga</span><span>Birth by Sleep</span></div>
+            <h2>Three friends, one broken promise</h2>
+            <p>Terra, Aqua, and Ventus train as Keyblade wielders, dreaming of becoming Masters together. When Master Xehanort sets a larger plan in motion, their separate journeys collide and leave each friend paying a different price.</p>
+            <details><summary>Why it matters</summary><p>This prequel introduces the past that shapes Sora's journey and the origins of several conflicts that continue across the saga.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="side" data-search="0.2 birth by sleep fragmentary passage aqua realm of darkness">
+          <div class="art" role="img" aria-label="Original illustration: a lone light in a deep blue night sky">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene4" x2="0" y2="1"><stop stop-color="#191d3a"/><stop offset=".65" stop-color="#3e4c78"/><stop offset="1" stop-color="#9a7a9d"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene4)"/>
+              <path d="M0 290Q160 250 320 292T640 270V360H0Z" fill="#171a35"/>
+              <path d="M320 260v-88" stroke="#a9d8ff" stroke-width="4"/><circle cx="320" cy="150" r="24" fill="#b9e5ff" opacity=".9"/><circle cx="320" cy="150" r="44" fill="none" stroke="#b9e5ff" stroke-width="2" opacity=".35"/>
+            </svg>
+            <span class="art-label">Original artwork · 0.2</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Side story</span><span>0.2 Birth by Sleep</span></div>
+            <h2>Aqua walks the dark shore</h2>
+            <p>After the events of Birth by Sleep, Aqua is trapped in the Realm of Darkness. She presses onward through its shifting worlds, holding on to the friends she is fighting to protect.</p>
+            <details><summary>Why it matters</summary><p>This chapter follows Aqua's story from the ending of Birth by Sleep and leads into the events that bring her friends closer to finding her.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="saga" data-search="kingdom hearts sora riku kairi destiny islands ansem">
+          <div class="art" role="img" aria-label="Original illustration: a moonlit shore beneath a bright sky">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene5" x2="0" y2="1"><stop stop-color="#24526a"/><stop offset=".55" stop-color="#5a7393"/><stop offset="1" stop-color="#e1aa8d"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene5)"/>
+              <circle cx="320" cy="105" r="58" fill="#eaf2d0" opacity=".8"/>
+              <path d="M0 250Q150 220 290 260T640 245V360H0Z" fill="#263b65"/>
+              <path d="M0 300Q150 270 320 310T640 286V360H0Z" fill="#1a2747"/>
+              <g fill="#101329"><path d="M250 360l35-150h70l35 150Z"/><circle cx="320" cy="190" r="28"/></g>
+            </svg>
+            <span class="art-label">Original artwork · Kingdom Hearts</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Dark Seeker Saga</span><span>Kingdom Hearts</span></div>
+            <h2>The islands fall away</h2>
+            <p>A storm scatters Sora, Riku, and Kairi from their island home. Sora gains a mysterious weapon and travels between worlds with Donald and Goofy, searching for his friends while a shadowy threat closes in on the heart of every world.</p>
+            <details><summary>Why it matters</summary><p>Sora's search begins the central story of friendship, separated hearts, and the struggle to keep darkness from consuming the worlds.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="saga" data-search="chain of memories castle oblivion sora namine riku memories">
+          <div class="art" role="img" aria-label="Original illustration: a pale moon above a mysterious castle-like silhouette">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene6" x2="0" y2="1"><stop stop-color="#394b83"/><stop offset=".65" stop-color="#826c9d"/><stop offset="1" stop-color="#d9b7a2"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene6)"/>
+              <circle cx="320" cy="85" r="48" fill="#e8ddea" opacity=".75"/>
+              <g fill="#252846"><path d="M0 360V275h90v85M550 360V275h90v85"/><path d="M180 360V180h280v180"/><path d="M205 180l115-100 115 100ZM260 180V95h120v85"/></g>
+              <g fill="#f2d69d"><circle cx="320" cy="220" r="18"/><rect x="300" y="238" width="40" height="122"/></g>
+            </svg>
+            <span class="art-label">Original artwork · Chain of Memories</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Dark Seeker Saga</span><span>Chain of Memories</span></div>
+            <h2>A castle built from memories</h2>
+            <p>Following a strange trail, Sora enters Castle Oblivion, where each floor reshapes his memories. As he climbs, he must decide what to trust. Elsewhere in the castle, Riku confronts the darkness he has tried to escape.</p>
+            <details><summary>Why it matters</summary><p>The events explain the change in Sora's circumstances at the start of Kingdom Hearts II and continue Riku's path toward choosing his own direction.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="side" data-search="358 2 days roxas axel xion organization xiii sea salt trio">
+          <div class="art" role="img" aria-label="Original illustration: a twilight-colored sky over a quiet rooftop">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene7" x2="0" y2="1"><stop stop-color="#304777"/><stop offset=".65" stop-color="#7773a2"/><stop offset="1" stop-color="#edb16f"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene7)"/>
+              <circle cx="500" cy="94" r="65" fill="#f1b86f" opacity=".9"/>
+              <path d="M0 280h640v80H0z" fill="#25294b"/><g fill="#4c4c75"><rect x="0" y="230" width="640" height="70"/><rect x="90" y="190" width="18" height="110"/><rect x="532" y="210" width="26" height="90"/></g>
+              <g fill="#15172e"><circle cx="300" cy="250" r="18"/><circle cx="340" cy="250" r="18"/><circle cx="320" cy="225" r="18"/></g>
+            </svg>
+            <span class="art-label">Original artwork · 358/2 Days</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Side story</span><span>358/2 Days</span></div>
+            <h2>A summer that couldn't last</h2>
+            <p>Roxas joins Organization XIII and forms a quiet friendship with Axel. The arrival of Xion gives the trio a shared life, but questions about who she is—and what the Organization wants—put their bond under strain.</p>
+            <details><summary>Why it matters</summary><p>The story gives the Organization's members their own history and deepens the emotional stakes surrounding Roxas.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="saga" data-search="kingdom hearts ii sora roxas organization xiii nobodies xehanort">
+          <div class="art" role="img" aria-label="Original illustration: a warm dusk sky with a luminous horizon">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene8" x2="0" y2="1"><stop stop-color="#25335e"/><stop offset=".65" stop-color="#67598b"/><stop offset="1" stop-color="#dc9a80"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene8)"/>
+              <circle cx="320" cy="170" r="86" fill="#f6b4a0" opacity=".38"/><circle cx="320" cy="170" r="48" fill="#ffe5b4" opacity=".85"/>
+              <path d="M0 300Q140 250 280 292T640 260V360H0Z" fill="#15172f"/>
+              <g fill="#242743"><path d="M250 360V210l70-70 70 70v150Z"/><path d="M275 360V265h90v95Z"/></g>
+            </svg>
+            <span class="art-label">Original artwork · Kingdom Hearts II</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Dark Seeker Saga</span><span>Kingdom Hearts II</span></div>
+            <h2>Two lives find their way back</h2>
+            <p>After a summer of missing memories, Sora wakes and resumes his search for Riku and Kairi. The Organization's plans bring him face-to-face with the consequences of Roxas's story, while old enemies and new truths lead toward a final reunion.</p>
+            <details><summary>Why it matters</summary><p>The game brings the first major character arcs together and reveals the cost of the Organization's pursuit of Kingdom Hearts.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="side" data-search="coded data jiminy journal digital sora mickey">
+          <div class="art" role="img" aria-label="Original illustration: blue light over a distant horizon">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene9" x2="0" y2="1"><stop stop-color="#1d516b"/><stop offset=".6" stop-color="#4a7b9b"/><stop offset="1" stop-color="#d2ae84"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene9)"/>
+              <g stroke="#b7edf3" fill="none" opacity=".5"><rect x="150" y="65" width="340" height="220" rx="12"/><rect x="180" y="95" width="280" height="160" rx="8"/></g>
+              <path d="M320 285V145" stroke="#dffaff" stroke-width="8"/><circle cx="320" cy="145" r="34" fill="#dffaff" opacity=".9"/>
+              <path d="M0 290h640v70H0z" fill="#17344e"/>
+            </svg>
+            <span class="art-label">Original artwork · Re:coded</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Side story</span><span>Re:coded</span></div>
+            <h2>A message hidden in the journal</h2>
+            <p>When Jiminy's journal reveals an unreadable message, Mickey and his friends investigate a digital copy of its recorded adventures. The mystery points toward people still waiting to be found.</p>
+            <details><summary>Why it matters</summary><p>Its closing message sets up the search that becomes important in the next chapter of the saga.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="saga" data-search="dream drop distance sora riku mark of mastery young xehanort">
+          <div class="art" role="img" aria-label="Original illustration: a glowing moon over a dreamlike landscape">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene10" x2="0" y2="1"><stop stop-color="#294a79"/><stop offset=".65" stop-color="#786b9c"/><stop offset="1" stop-color="#f0bf8a"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene10)"/>
+              <circle cx="320" cy="118" r="74" fill="#fff1b5" opacity=".85"/>
+              <g fill="none" stroke="#eee1ff" opacity=".45"><circle cx="320" cy="118" r="105"/><circle cx="320" cy="118" r="132"/></g>
+              <path d="M0 310Q180 250 320 290T640 270V360H0Z" fill="#252847"/>
+              <g fill="#15172f"><circle cx="250" cy="250" r="20"/><circle cx="390" cy="250" r="20"/></g>
+            </svg>
+            <span class="art-label">Original artwork · Dream Drop Distance</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Dark Seeker Saga</span><span>Dream Drop Distance</span></div>
+            <h2>A test with a hidden purpose</h2>
+            <p>Sora and Riku enter sleeping worlds for their Mark of Mastery exam. Their paths keep crossing in unexpected ways, and the test reveals that Xehanort's return is part of a plan much larger than either of them expected.</p>
+            <details><summary>Why it matters</summary><p>The revelations raise the stakes for the final confrontation and explain why Sora and his friends must prepare for a new war.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="saga" data-search="kingdom hearts iii sora xehanort guardians light final battle">
+          <div class="art" role="img" aria-label="Original illustration: dawn breaking over a distant landscape">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene11" x2="0" y2="1"><stop stop-color="#314d7b"/><stop offset=".58" stop-color="#8b6a91"/><stop offset="1" stop-color="#f0c07e"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene11)"/>
+              <circle cx="320" cy="210" r="95" fill="#ffe7a4" opacity=".75"/>
+              <path d="M0 290Q120 225 220 280T430 270T640 248V360H0Z" fill="#29304d"/>
+              <g fill="#11152d"><circle cx="320" cy="205" r="26"/><path d="M290 360l30-155h0l30 155Z"/></g>
+            </svg>
+            <span class="art-label">Original artwork · Kingdom Hearts III</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Dark Seeker Saga</span><span>Kingdom Hearts III</span></div>
+            <h2>The guardians gather</h2>
+            <p>Sora searches for the strength to stand beside his friends as the clash between light and darkness approaches. The scattered guardians reunite, confront Xehanort's plan, and fight for the people whose hearts connect them.</p>
+            <details><summary>Why it matters</summary><p>The game resolves the Dark Seeker Saga's central conflict, while its ending leaves a new mystery for the friends who remain.</p></details>
+          </div>
+        </article>
+
+        <article class="story-card" data-category="side" data-search="melody of memory kairi memories sora search">
+          <div class="art" role="img" aria-label="Original illustration: a starry violet sky above a soft horizon">
+            <svg viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+              <defs><linearGradient id="scene12" x2="0" y2="1"><stop stop-color="#493b71"/><stop offset=".65" stop-color="#856c9f"/><stop offset="1" stop-color="#f0b68a"/></linearGradient></defs>
+              <rect width="640" height="360" fill="url(#scene12)"/>
+              <g fill="#fff" opacity=".7"><circle cx="95" cy="70" r="3"/><circle cx="180" cy="125" r="2"/><circle cx="470" cy="82" r="3"/><circle cx="535" cy="145" r="2"/><circle cx="410" cy="45" r="2"/></g>
+              <path d="M0 290Q155 250 315 292T640 280V360H0Z" fill="#34304d"/>
+              <g fill="#17182f"><circle cx="320" cy="226" r="24"/><path d="M290 360l30-134h0l30 134Z"/></g>
+              <path d="M320 180l8 18 20 3-15 13 4 20-17-10-17 10 4-20-15-13 20-3z" fill="#ffe7a4"/>
+            </svg>
+            <span class="art-label">Original artwork · Melody of Memory</span>
+          </div>
+          <div class="story-copy">
+            <div class="meta"><span class="tag">Side story</span><span>Melody of Memory</span></div>
+            <h2>Kairi follows the memories</h2>
+            <p>As Kairi revisits the memories that shaped her, she searches for clues to Sora's disappearance. What she learns opens a path beyond the worlds she already knows.</p>
+            <details><summary>Why it matters</summary><p>The story shifts the focus toward Kairi and sets the stage for the next part of the series.</p></details>
+          </div>
+        </article>
+      </div>
+      <p class="empty-state" id="empty-state" role="status">No story entries match that search.</p>
+    </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>About this archive:</strong> An unofficial, story-focused fan page. Kingdom Hearts and its characters are owned by their respective rights holders.</p>
+    </div>
+  </footer>
+
+  <script src="./community-wiki/config.js"></script>
+  <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const accentPicker = document.querySelector("#accent-picker");
+    const accentOptions = ["classic", "violet", "rose", "mint", "ocean", "sunset"];
+
+    function applyTheme(theme) {
+      const lightMode = theme === "light";
+      document.documentElement.dataset.theme = lightMode ? "light" : "dark";
+      themeToggle.textContent = lightMode ? "Switch to dark mode" : "Switch to light mode";
+      themeMeta.content = lightMode ? "#f4f7fc" : "#091124";
+    }
+
+    function applyAccent(accent) {
+      if (!accentOptions.includes(accent)) return;
+      document.documentElement.dataset.accent = accent;
+      accentPicker.value = accent;
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const lightMode = document.documentElement.dataset.theme !== "light";
+      const theme = lightMode ? "light" : "dark";
+      applyTheme(theme);
+      try {
+        localStorage.setItem("kh-story-archive-theme", theme);
+      } catch (_) {}
+    });
+
+    accentPicker.addEventListener("change", () => {
+      applyAccent(accentPicker.value);
+      try {
+        localStorage.setItem("kh-story-archive-accent", accentPicker.value);
+      } catch (_) {}
+    });
+
+    applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+    applyAccent(document.documentElement.dataset.accent ?? "classic");
+
+    const dailyPolls = [
+      {
+        id: "game",
+        question: "What's your favorite Kingdom Hearts game?",
+        options: [
+          "Kingdom Hearts",
+          "Birth by Sleep",
+          "Kingdom Hearts II",
+          "Chain of Memories",
+          "358/2 Days",
+          "Dream Drop Distance",
+          "Kingdom Hearts III",
+          "Kingdom Hearts III Re Mind",
+          "Union χ",
+          "Dark Road",
+          "Re:coded",
+          "0.2 Birth by Sleep",
+          "Melody of Memory",
+          "Kingdom Hearts Missing-Link",
+          "Kingdom Hearts IV"
+        ]
+      },
+      {
+        id: "character",
+        question: "Who's your favorite Kingdom Hearts character?",
+        options: [
+          "Sora",
+          "Riku",
+          "Kairi",
+          "Roxas",
+          "Axel",
+          "Xion",
+          "Ventus",
+          "Aqua",
+          "Terra",
+          "Vanitas",
+          "Naminé",
+          "Mickey",
+          "Donald",
+          "Goofy",
+          "Master Xehanort",
+          "Ansem",
+          "Saïx",
+          "Lea",
+          "Strelitzia",
+          "Luxord"
+        ]
+      }
+    ];
+    const pollTitle = document.querySelector("#poll-title");
+    const pollCaption = document.querySelector("#poll-caption");
+    const pollOptions = document.querySelector("#poll-options");
+    const pollStatus = document.querySelector("#poll-status");
+    const pollStoragePrefix = "kh-story-archive-daily-poll:";
+    const pollVoterPrefix = "kh-story-archive-daily-poll-voter:";
+    let publicSupabase = null;
+    let publicCounts = new Map();
+    let publicPollConfigured = false;
+    let publicPollStatus = "";
+
+    const publicConfig = window.WIKI_SUPABASE_CONFIG ?? {};
+    publicPollConfigured = Boolean(publicConfig.url && publicConfig.anonKey);
+
+    function getVoterId() {
+      const key = `${pollVoterPrefix}id`;
+      try {
+        const saved = localStorage.getItem(key);
+        if (saved) return saved;
+      } catch (_) {}
+
+      const bytes = new Uint8Array(16);
+      if (window.crypto?.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+      const voterId = `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+      try {
+        localStorage.setItem(key, voterId);
+      } catch (_) {}
+      return voterId;
+    }
+
+    async function withTimeout(promise, milliseconds) {
+      let timer;
+      try {
+        return await Promise.race([
+          promise,
+          new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error("Public poll request timed out")), milliseconds);
+          })
+        ]);
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function loadPublicPoll() {
+      if (!publicPollConfigured) {
+        publicPollStatus = "Public voting is not configured yet.";
+        renderDailyPoll();
+        return;
+      }
+
+      try {
+        const { createClient } = await withTimeout(
+          import("https://esm.sh/@supabase/supabase-js@2"),
+          8000
+        );
+        publicSupabase = createClient(publicConfig.url, publicConfig.anonKey);
+        await refreshPublicCounts();
+        await loadSharedCommunityTheories();
+        publicSupabase
+          .channel("community-live")
+          .on("postgres_changes", { event: "*", schema: "public", table: "daily_poll_counts" }, async () => {
+            try {
+              await refreshPublicCounts();
+            } catch (_) {
+              publicPollStatus = "Public results are unavailable right now.";
+              renderDailyPoll();
+            }
+          })
+          .on("postgres_changes", { event: "INSERT", schema: "public", table: "community_theories" }, ({ new: theory }) => {
+            if (!theory || typeof theory.id !== "string") return;
+            if (!sharedTheories.some((existing) => existing.id === theory.id)) {
+              sharedTheories.push(theory);
+              renderCommunityTheories();
+            }
+          })
+          .subscribe((status) => {
+            if (status !== "CHANNEL_ERROR" && status !== "TIMED_OUT" && status !== "CLOSED") return;
+            publicPollStatus = "Live updates are unavailable right now.";
+            theoryStatus.textContent = "Live theory updates are unavailable right now.";
+            renderDailyPoll();
+          });
+      } catch (_) {
+        publicPollStatus = "Public results are unavailable right now.";
+        renderDailyPoll();
+      }
+    }
+
+    async function refreshPublicCounts() {
+      if (!publicSupabase) return;
+      const poll = getTodaysPoll();
+      const { data, error } = await withTimeout(
+        publicSupabase
+          .from("daily_poll_counts")
+          .select("option, vote_count")
+          .eq("poll_id", poll.id)
+          .eq("poll_date", poll.date),
+        8000
+      );
+      if (error) throw error;
+      publicCounts = new Map((data ?? []).map((row) => [row.option, Number(row.vote_count) || 0]));
+      publicPollStatus = "Public results update when you vote.";
+      renderDailyPoll();
+    }
+
+    async function submitPublicVote(poll, option) {
+      if (!publicSupabase) return false;
+      const { data, error } = await withTimeout(
+        publicSupabase.rpc("submit_daily_poll_vote", {
+          p_poll_id: poll.id,
+          p_poll_date: poll.date,
+          p_option: option,
+          p_voter_id: getVoterId()
+        }),
+        8000
+      );
+      if (error) throw error;
+      await refreshPublicCounts();
+      return true;
+    }
+
+    function getTodaysPoll() {
+      const dayNumber = Math.floor(Date.now() / 86400000);
+      const now = new Date();
+      return {
+        ...dailyPolls[dayNumber % dailyPolls.length],
+        date: now.toISOString().slice(0, 10)
+      };
+    }
+
+    function renderDailyPoll() {
+      const poll = getTodaysPoll();
+      const storageKey = `${pollStoragePrefix}${poll.date}`;
+      let savedVote = null;
+      let storageError = "";
+
+      try {
+        savedVote = localStorage.getItem(storageKey);
+      } catch (error) {
+        storageError = error instanceof Error ? error.message : String(error);
+      }
+      if (!poll.options.includes(savedVote)) savedVote = null;
+
+      pollTitle.textContent = poll.question;
+      pollCaption.textContent = publicSupabase
+        ? "The question changes daily at midnight UTC. Results are shared publicly."
+        : "The question changes daily at midnight UTC. Public voting is not configured.";
+      pollOptions.replaceChildren();
+
+      poll.options.forEach((option) => {
+        const choice = document.createElement("button");
+        choice.className = "poll-choice";
+        choice.type = "button";
+        choice.append(document.createTextNode(option));
+        if (publicSupabase) {
+          const count = document.createElement("span");
+          count.className = "poll-count";
+          count.textContent = String(publicCounts.get(option) ?? 0);
+          count.setAttribute("aria-label", `${publicCounts.get(option) ?? 0} public votes`);
+          choice.append(count);
+        }
+        choice.disabled = Boolean(savedVote);
+        choice.setAttribute("aria-pressed", String(savedVote === option));
+        choice.addEventListener("click", async () => {
+          if (savedVote) return;
+          pollOptions.querySelectorAll(".poll-choice").forEach((item) => {
+            item.disabled = true;
+          });
+
+          if (publicSupabase) {
+            try {
+              await submitPublicVote(poll, option);
+            } catch (_) {
+              publicPollStatus = "Could not submit your public vote. Please try again.";
+              pollOptions.querySelectorAll(".poll-choice").forEach((item) => {
+                item.disabled = false;
+              });
+              renderDailyPoll();
+              return;
+            }
+          }
+
+          try {
+            localStorage.setItem(storageKey, option);
+          } catch (_) {
+            // The shared backend still accepts the vote for this visit.
+          }
+          savedVote = option;
+          pollOptions.querySelectorAll(".poll-choice").forEach((item) => {
+            item.disabled = true;
+            item.setAttribute("aria-pressed", String(item === choice));
+          });
+          pollStatus.textContent = publicSupabase
+            ? `Your public vote today: ${option}.`
+            : `Your vote today: ${option}. This is only saved in this browser because public voting is not configured.`;
+        });
+        pollOptions.append(choice);
+      });
+
+      pollStatus.textContent = storageError
+        ? `Voting storage is unavailable: ${storageError}`
+        : savedVote
+          ? publicSupabase
+            ? `Your public vote today: ${savedVote}.`
+            : `Your vote today: ${savedVote}. This is only saved in this browser.`
+          : publicSupabase
+            ? `Choose one option. ${publicPollStatus}`
+            : publicPollStatus || "Choose one option to vote for today.";
+    }
+
+    function scheduleDailyPollRefresh() {
+      const now = new Date();
+      const nextUtcMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+      setTimeout(() => {
+        renderDailyPoll();
+        if (publicSupabase) refreshPublicCounts().catch(() => {});
+        scheduleDailyPollRefresh();
+      }, nextUtcMidnight - Date.now() + 100);
+    }
+
+    renderDailyPoll();
+    scheduleDailyPollRefresh();
+    loadPublicPoll();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        renderDailyPoll();
+        refreshPublicCounts().catch(() => {
+          publicPollStatus = "Public results are unavailable right now.";
+          renderDailyPoll();
+        });
+      }
+    });
+
+    const theoryForm = document.querySelector("#theory-form");
+    const theoryStatus = document.querySelector("#theory-status");
+    const theoryGrid = document.querySelector(".theory-grid");
+    const theoryStorageKey = "kh-story-archive-theories";
+    let sharedTheories = [];
+
+    function loadCommunityTheories() {
+      try {
+        return JSON.parse(localStorage.getItem(theoryStorageKey) ?? "[]")
+          .filter((theory) => theory && typeof theory.title === "string");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCommunityTheories(theories) {
+      try {
+        localStorage.setItem(theoryStorageKey, JSON.stringify(theories));
+        return true;
+      } catch (_) {
+        theoryStatus.textContent = "This browser could not save the theory.";
+        return false;
+      }
+    }
+
+    async function loadSharedCommunityTheories() {
+      try {
+        const { data, error } = await publicSupabase
+          .from("community_theories")
+          .select("id, title, confidence, evidence, counterpoint, created_at")
+          .order("created_at", { ascending: false });
+        if (error) throw error;
+        sharedTheories = Array.isArray(data) ? data : [];
+        renderCommunityTheories();
+      } catch (_) {
+        theoryStatus.textContent = "Shared theories are unavailable right now.";
+      }
+    }
+
+    function removeCommunityTheory(id) {
+      const theories = loadCommunityTheories().filter((theory) => theory.id !== id);
+      if (saveCommunityTheories(theories)) {
+        renderCommunityTheories();
+        theoryStatus.textContent = "Your theory was removed.";
+      }
+    }
+
+    function createTheoryCard(theory, shared = false) {
+      const card = document.createElement("article");
+      card.className = shared ? "theory-card shared-community-theory" : "theory-card community-theory";
+
+      const heading = document.createElement("h3");
+      heading.append(document.createTextNode(theory.title));
+      const confidence = document.createElement("span");
+      confidence.className = "confidence";
+      confidence.textContent = theory.confidence;
+      heading.append(confidence);
+
+      const evidence = document.createElement("p");
+      const evidenceLabel = document.createElement("strong");
+      evidenceLabel.textContent = "Evidence: ";
+      evidence.append(evidenceLabel, document.createTextNode(theory.evidence));
+
+      const counterpoint = document.createElement("p");
+      const counterpointLabel = document.createElement("strong");
+      counterpointLabel.textContent = "Counterpoint or unknown: ";
+      counterpoint.append(counterpointLabel, document.createTextNode(theory.counterpoint));
+
+      card.append(heading, evidence, counterpoint);
+      if (!shared) {
+        const remove = document.createElement("button");
+        remove.className = "theory-button";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove theory: ${theory.title}`);
+        remove.addEventListener("click", () => removeCommunityTheory(theory.id));
+        card.append(remove);
+      }
+      return card;
+    }
+
+    function renderCommunityTheories() {
+      theoryGrid.querySelectorAll(".community-theory").forEach((card) => card.remove());
+      theoryGrid.querySelectorAll(".shared-community-theory").forEach((card) => card.remove());
+      loadCommunityTheories().forEach((theory) => {
+        theoryGrid.append(createTheoryCard(theory));
+      });
+      sharedTheories.forEach((theory) => {
+        theoryGrid.append(createTheoryCard(theory, true));
+      });
+    }
+
+    theoryForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const formData = new FormData(theoryForm);
+      const theory = {
+        id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        title: String(formData.get("title") ?? "").trim(),
+        confidence: String(formData.get("confidence") ?? "Speculative"),
+        evidence: String(formData.get("evidence") ?? "").trim(),
+        counterpoint: String(formData.get("counterpoint") ?? "").trim()
+      };
+
+      if (!theory.title || !theory.evidence || !theory.counterpoint) {
+        theoryStatus.textContent = "Complete the title, evidence, and counterpoint fields.";
+        return;
+      }
+
+      if (publicPollConfigured && !publicSupabase) {
+        theoryStatus.textContent = "The shared service is connecting. Please try again shortly.";
+        return;
+      }
+
+      if (publicSupabase) {
+        theoryStatus.textContent = "Sharing your theory…";
+        try {
+          const sharedTheory = {
+            title: theory.title,
+            confidence: theory.confidence,
+            evidence: theory.evidence,
+            counterpoint: theory.counterpoint
+          };
+          const { data, error } = await publicSupabase
+            .from("community_theories")
+            .insert(sharedTheory)
+            .select("id, title, confidence, evidence, counterpoint, created_at")
+            .single();
+          if (error) throw error;
+          if (!sharedTheories.some((existing) => existing.id === data.id)) sharedTheories.push(data);
+          renderCommunityTheories();
+          theoryForm.reset();
+          theoryStatus.textContent = "Your theory was shared with the community.";
+          theoryForm.closest("details").open = false;
+        } catch (_) {
+          theoryStatus.textContent = "Your theory could not be shared. Please try again.";
+        }
+        return;
+      }
+
+      const theories = loadCommunityTheories();
+      if (saveCommunityTheories([...theories, theory])) {
+        renderCommunityTheories();
+        theoryForm.reset();
+        theoryStatus.textContent = "Your theory was saved in this browser.";
+        theoryForm.closest("details").open = false;
+      }
+    });
+
+    renderCommunityTheories();
+
+    const filterButtons = document.querySelectorAll(".filter");
+    const searchInput = document.querySelector("#story-search");
+    const cards = document.querySelectorAll(".story-card");
+    const emptyState = document.querySelector("#empty-state");
+    let activeFilter = "all";
+
+    function updateStories() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const categoryMatches = activeFilter === "all" ||
+          (activeFilter === "saga" ? card.dataset.category === "saga" : card.dataset.category === "side");
+        const searchMatches = !query || card.dataset.search.includes(query) ||
+          card.textContent.toLowerCase().includes(query);
+        const visible = categoryMatches && searchMatches;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      emptyState.classList.toggle("visible", visibleCount === 0);
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        updateStories();
+      });
+    });
+
+    document.querySelectorAll("[data-filter-link]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const target = document.querySelector(`.filter[data-filter="${link.dataset.filterLink}"]`);
+        target?.click();
+        document.querySelector("#timeline")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    searchInput.addEventListener("input", updateStories);
+  </script>
+</body>
+</html>

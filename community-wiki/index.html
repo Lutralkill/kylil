@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11152d">
+  <meta name="description" content="A community-maintained Kingdom Hearts story wiki.">
+  <link rel="canonical" href="./">
+  <title>Community Wiki — Story Archive</title>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("kh-story-archive-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+      const savedAccent = localStorage.getItem("kh-story-archive-accent");
+      if (["classic", "violet", "rose", "mint", "ocean", "sunset"].includes(savedAccent)) {
+        document.documentElement.dataset.accent = savedAccent;
+      }
+    } catch (_) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fbfbff;
+      --muted: #d0daf0;
+      --panel: #1b2948;
+      --line: #d5e4ff38;
+      --gold: #f3cb78;
+      --gold-text: #ffe8b2;
+      --blue: #9bdcff;
+      --page-background: #070e20;
+      --panel-background: #101c33f2;
+      --card-background: linear-gradient(135deg, #203252, #111d36 76%);
+      --copy: #e6edf8;
+      --input-background: #0c1730;
+      --surface-highlight: #a9d8ff0d;
+      --accent-border: #9bdcff55;
+      --ventus-glow: #42bde42b;
+      --vanitas-glow: #d5526c24;
+      --roxas-glow: #9a79df26;
+      --shadow: #03081766;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --ink: #171d30;
+      --muted: #465470;
+      --panel: #ffffff;
+      --line: #25385c38;
+      --gold: #906313;
+      --gold-text: #6b4d10;
+      --blue: #17648e;
+      --copy: #364159;
+      --input-background: #ffffff;
+      --surface-highlight: #26729a0b;
+      --accent-border: #347aa055;
+      --ventus-glow: #38a8cd1c;
+      --vanitas-glow: #c4314912;
+      --roxas-glow: #7354bf12;
+      --shadow: #23395c14;
+    }
+
+    :root[data-accent="violet"] {
+      --gold: #c5a5ff;
+      --gold-text: #e4d5ff;
+      --blue: #b7c9ff;
+      --accent-border: #b7c9ff55;
+      --surface-highlight: #b7c9ff10;
+      --ventus-glow: #8d78e72b;
+      --vanitas-glow: #a25cc124;
+      --roxas-glow: #bd9cff26;
+    }
+    :root[data-theme="light"][data-accent="violet"] {
+      --gold: #7047ad;
+      --gold-text: #5c368f;
+      --blue: #496da8;
+      --accent-border: #7047ad55;
+      --surface-highlight: #7047ad10;
+      --ventus-glow: #8d78e71c;
+      --vanitas-glow: #a25cc112;
+      --roxas-glow: #bd9cff12;
+    }
+    :root[data-accent="rose"] {
+      --gold: #ff91ae;
+      --gold-text: #ffd1de;
+      --blue: #ffb1c2;
+      --accent-border: #ffb1c255;
+      --surface-highlight: #ffb1c210;
+      --ventus-glow: #ef8ca62b;
+      --vanitas-glow: #d5526c24;
+      --roxas-glow: #b676cf26;
+    }
+    :root[data-theme="light"][data-accent="rose"] {
+      --gold: #ad3e62;
+      --gold-text: #87304d;
+      --blue: #a64765;
+      --accent-border: #ad3e6255;
+      --surface-highlight: #ad3e6210;
+      --ventus-glow: #ef8ca61c;
+      --vanitas-glow: #d5526c12;
+      --roxas-glow: #b676cf12;
+    }
+    :root[data-accent="mint"] {
+      --gold: #77dfb0;
+      --gold-text: #b8f5d6;
+      --blue: #8fe6d0;
+      --accent-border: #8fe6d055;
+      --surface-highlight: #8fe6d010;
+      --ventus-glow: #52d2b12b;
+      --vanitas-glow: #488c9c24;
+      --roxas-glow: #6ea88926;
+    }
+    :root[data-theme="light"][data-accent="mint"] {
+      --gold: #167454;
+      --gold-text: #115c43;
+      --blue: #176f71;
+      --accent-border: #16745455;
+      --surface-highlight: #16745410;
+      --ventus-glow: #52d2b11c;
+      --vanitas-glow: #488c9c12;
+      --roxas-glow: #6ea88912;
+    }
+    :root[data-accent="ocean"] {
+      --gold: #70d7ef;
+      --gold-text: #bfeeff;
+      --blue: #91aaff;
+      --accent-border: #91aaff55;
+      --surface-highlight: #91aaff10;
+      --ventus-glow: #45c9df2b;
+      --vanitas-glow: #3978ce24;
+      --roxas-glow: #64aaa526;
+    }
+    :root[data-theme="light"][data-accent="ocean"] {
+      --gold: #166f88;
+      --gold-text: #11576a;
+      --blue: #3f62a8;
+      --accent-border: #166f8855;
+      --surface-highlight: #166f8810;
+      --ventus-glow: #45c9df1c;
+      --vanitas-glow: #3978ce12;
+      --roxas-glow: #64aaa512;
+    }
+    :root[data-accent="sunset"] {
+      --gold: #ffad70;
+      --gold-text: #ffe0b8;
+      --blue: #ff91a5;
+      --accent-border: #ff91a555;
+      --surface-highlight: #ff91a510;
+      --ventus-glow: #ff9d542b;
+      --vanitas-glow: #d85e7224;
+      --roxas-glow: #cc6f9a26;
+    }
+    :root[data-theme="light"][data-accent="sunset"] {
+      --gold: #9b5120;
+      --gold-text: #7c401c;
+      --blue: #a83d5a;
+      --accent-border: #9b512055;
+      --surface-highlight: #9b512010;
+      --ventus-glow: #ff9d541c;
+      --vanitas-glow: #d85e7212;
+      --roxas-glow: #cc6f9a12;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 82% 4%, var(--ventus-glow), transparent 38rem),
+        radial-gradient(ellipse at 5% 30%, var(--vanitas-glow), transparent 34rem),
+        radial-gradient(ellipse at 52% 92%, var(--roxas-glow), transparent 46rem),
+        linear-gradient(145deg, transparent 0 58%, var(--surface-highlight) 100%),
+        var(--page-background);
+      line-height: 1.6;
+    }
+
+    :root[data-theme="light"] body::before {
+      background-image:
+        radial-gradient(1px 1px at 8% 12%, #59749c 55%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 43% 27%, #a66d35 55%, transparent 100%),
+        radial-gradient(1px 1px at 78% 39%, #6f5aa6 55%, transparent 100%);
+      opacity: .18;
+    }
+
+    :root[data-theme="light"] body::after {
+      border-color: #347aa022;
+      box-shadow: 0 0 0 34px #347aa008, 0 0 0 82px #90631308, 0 0 100px #347aa018;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 8% 12%, #fff 55%, transparent 100%),
+        radial-gradient(1px 1px at 24% 67%, #c7dfff 55%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 43% 27%, #fff0c1 55%, transparent 100%),
+        radial-gradient(1px 1px at 62% 78%, #fff 55%, transparent 100%),
+        radial-gradient(1px 1px at 78% 39%, #d7ceff 55%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 91% 18%, #fff 55%, transparent 100%),
+        radial-gradient(ellipse at 50% 0%, #5878c01b, transparent 55%);
+      background-size: 310px 280px, 370px 330px, 430px 390px, 350px 320px, 410px 370px, 290px 270px, auto;
+      content: "";
+    }
+
+    body::after {
+      position: fixed;
+      z-index: -1;
+      top: 8vh;
+      right: -370px;
+      width: 760px;
+      aspect-ratio: 1;
+      border: 1px solid #a9d8ff12;
+      border-radius: 50%;
+      box-shadow: 0 0 0 34px #a9d8ff08, 0 0 0 82px #f6d88106, 0 0 100px #5265c322;
+      pointer-events: none;
+      content: "";
+    }
+
+    a { color: inherit; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .wrap { width: min(920px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-block: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: .9rem;
+      font-weight: 800;
+      line-height: 1;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      position: relative;
+      width: 44px;
+      aspect-ratio: 1;
+      place-items: center;
+      flex: 0 0 44px;
+      border: 1px solid var(--accent-border);
+      border-radius: 50%;
+      color: var(--gold);
+      background:
+        radial-gradient(circle at 50% 50%, var(--surface-highlight), transparent 62%);
+      box-shadow: 0 8px 24px var(--shadow);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .brand-mark svg {
+      width: 32px;
+      height: 32px;
+      filter: drop-shadow(0 0 8px var(--accent-border));
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(8deg);
+      border-color: var(--gold);
+      box-shadow: 0 10px 28px var(--shadow), 0 0 18px var(--accent-border);
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 5px;
+    }
+
+    .brand-kicker {
+      color: var(--muted);
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .brand-name {
+      color: var(--ink);
+      font-size: .82rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .topbar nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    .topbar nav a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .topbar nav a:hover { color: var(--ink); }
+
+    main { padding-bottom: 56px; }
+    .intro { padding: clamp(48px, 8vw, 80px) 0 34px; }
+    .eyebrow {
+      color: var(--gold);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
+    h1 { margin: 10px 0; font-size: clamp(2.5rem, 7vw, 4.5rem); letter-spacing: -.05em; line-height: 1; }
+    .intro p { max-width: 620px; margin: 14px 0 0; color: var(--muted); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 25px 0 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      min-height: 100px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel-background);
+      counter-increment: step;
+    }
+
+    .steps li::before {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--gold);
+      content: "0" counter(step);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    .steps strong { display: block; font-size: .92rem; }
+    .steps span { color: var(--muted); font-size: .82rem; }
+
+    .notice {
+      margin-top: 24px;
+      padding: 13px 16px;
+      border: 1px solid #a9d8ff33;
+      border-radius: 12px;
+      color: #d7eaff;
+      background: #a9d8ff0c;
+      font-size: .9rem;
+    }
+
+    .notice.error { border-color: #ff939355; color: #ffd1d1; background: #ff52520d; }
+    .notice:empty { display: none; }
+    .page-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card-background);
+      box-shadow: 0 18px 55px #080a1b22;
+    }
+    .soundtrack-player {
+      display: grid;
+      gap: 10px;
+      margin: 26px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel-background);
+      box-shadow: 0 18px 55px var(--shadow);
+    }
+    .soundtrack-player h2 { margin: 0; }
+    .soundtrack-player p { margin: 0; color: var(--muted); font-size: .85rem; }
+    .soundtrack-player iframe { display: block; width: 100%; height: 175px; border: 0; border-radius: 12px; }
+
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 34px 0 14px; }
+    .section-heading h2 { margin: 0; font-size: 1.8rem; }
+    .section-heading span { color: var(--muted); font-size: .85rem; }
+    .wiki-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--panel-background);
+    }
+    .category-filter, .wiki-search {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+      background: var(--input-background);
+    }
+    .category-filter { padding: 8px 10px; }
+    .wiki-search { width: min(280px, 100%); padding: 8px 11px; }
+    .wiki-search:focus, .category-filter:focus { border-color: var(--blue); outline: none; }
+    .page-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .page-card { min-width: 0; border-radius: 4px; padding: clamp(18px, 4vw, 26px); }
+    .page-art {
+      position: relative;
+      height: 116px;
+      margin: calc(clamp(18px, 4vw, 26px) * -1) calc(clamp(18px, 4vw, 26px) * -1) 18px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 72% 34%, #fff1b8aa 0 4%, transparent 5%),
+        radial-gradient(circle at 28% 68%, #a9d8ff44 0 7%, transparent 8%),
+        linear-gradient(145deg, #263e68, #554b7d 58%, #9c6c78);
+    }
+    .page-art::before {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      right: 22px;
+      bottom: -31px;
+      border: 2px solid #ffffff55;
+      border-radius: 50%;
+      box-shadow: 0 0 0 12px #ffffff0b, 0 0 28px #a9d8ff55;
+      content: "";
+    }
+    .page-art::after {
+      position: absolute;
+      left: 22px;
+      bottom: 18px;
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.4rem;
+      text-shadow: 0 4px 18px #101329;
+      content: attr(data-mark);
+    }
+    .page-art[data-category="Characters"] {
+      background: linear-gradient(145deg, #2a3f70, #73588b 58%, #c18c79);
+    }
+    .page-art[data-category="Worlds"] {
+      background: linear-gradient(145deg, #1d566f, #4d728f 58%, #d1a188);
+    }
+    .page-art[data-category="Organizations"] {
+      background: linear-gradient(145deg, #17172e, #363a66 58%, #7d3d57);
+    }
+    .page-art[data-category="Lore"] {
+      background: linear-gradient(145deg, #26365e, #5c577f 58%, #c8a169);
+    }
+    .page-card h3 { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: 500; }
+    .page-category {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 8px;
+      border: 1px solid #a9d8ff44;
+      border-radius: 999px;
+      color: var(--blue);
+      font-size: .72rem;
+    }
+    .page-content { margin: 0; color: var(--copy); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .page-meta { margin-top: 16px; color: var(--muted); font-size: .78rem; }
+    .comment-section { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+    .comment-section summary { color: var(--blue); cursor: pointer; font-weight: 700; }
+    .comment-list { display: grid; gap: 10px; margin: 12px 0; padding: 0; list-style: none; }
+    .comment-item { padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-highlight); }
+    .comment-item p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .comment-meta, .comment-status { color: var(--muted); font-size: .78rem; }
+    .comment-status.error { color: #ffd1d1; }
+    .comment-form { display: grid; gap: 8px; margin-top: 12px; }
+    .comment-form input, .comment-form textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+      background: var(--input-background);
+    }
+    .comment-form textarea { min-height: 88px; resize: vertical; }
+    .comment-form button {
+      justify-self: start;
+      padding: 8px 12px;
+      border: 1px solid var(--accent-border, #a9d8ff55);
+      border-radius: 4px;
+      color: var(--ink);
+      background: #a9d8ff12;
+    }
+    .comment-form button:disabled { cursor: wait; opacity: .65; }
+    .empty-state { padding: 28px; border: 1px dashed #ffffff33; border-radius: 14px; color: var(--muted); text-align: center; }
+    footer { padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, 920px); }
+      .topbar { flex-wrap: wrap; padding-block: 16px; }
+      .topbar nav { width: 100%; }
+      .theme-toggle, .accent-picker { min-height: 38px; }
+      .steps { grid-template-columns: 1fr; }
+      .steps li { min-height: auto; }
+      .page-list { grid-template-columns: 1fr; }
+      .wiki-search { width: 100%; }
+    }
+
+    @media (max-width: 420px) {
+      .section-heading { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+    .topbar {
+      min-height: 76px;
+      border-bottom-color: var(--line);
+    }
+    .brand-mark {
+      border-color: var(--gold);
+      background:
+        radial-gradient(circle at 50% 50%, var(--surface-highlight), transparent 62%);
+      box-shadow: 0 8px 24px var(--shadow), 0 0 18px var(--accent-border);
+    }
+    .topbar nav { gap: 8px; }
+    .topbar nav a {
+      padding: 8px 12px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .topbar nav a:hover {
+      border-color: var(--line);
+      background: var(--surface-highlight);
+    }
+    .theme-toggle, .accent-picker {
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      color: var(--ink);
+      background: var(--panel-background);
+      cursor: pointer;
+    }
+    .accent-picker { padding-right: 28px; }
+
+    .intro {
+      position: relative;
+      overflow: hidden;
+      margin-top: 24px;
+      padding: clamp(28px, 6vw, 58px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 88% 18%, #73b9eb1c, transparent 38%),
+        linear-gradient(130deg, var(--panel-background), var(--panel));
+      box-shadow: 0 24px 70px var(--shadow);
+    }
+    .intro::after {
+      position: absolute;
+      right: -70px;
+      bottom: -190px;
+      width: 330px;
+      aspect-ratio: 1;
+      border: 1px solid #9bdcff22;
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px #9bdcff08, 0 0 0 56px #f3cb7808;
+      content: "";
+      pointer-events: none;
+    }
+    h1 {
+      background: linear-gradient(100deg, var(--ink) 15%, var(--gold-text) 72%, var(--blue));
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .steps li, .notice, .page-card, .wiki-tools {
+      border-color: var(--line);
+      border-radius: 16px;
+      background: var(--panel-background);
+      box-shadow: 0 14px 40px var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .steps li { transition: border-color .2s ease, transform .2s ease; }
+    .steps li:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+    .notice { position: relative; z-index: 1; }
+    .section-heading { margin-top: 38px; }
+    .wiki-tools { padding: 12px; }
+
+    .category-filter, .wiki-search, .comment-form input, .comment-form textarea {
+      border-radius: 10px;
+      border-color: var(--line);
+      color: var(--ink);
+      background: var(--input-background);
+    }
+    .category-filter:focus-visible, .wiki-search:focus-visible,
+    .comment-form input:focus-visible, .comment-form textarea:focus-visible {
+      border-color: var(--blue);
+    }
+    .page-card {
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--card-background);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .page-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-border);
+      box-shadow: 0 22px 52px var(--shadow);
+    }
+    .page-art { height: 148px; }
+    .page-category {
+      border-color: var(--accent-border);
+      background: var(--surface-highlight);
+    }
+    .page-content { color: var(--copy); }
+    .notice { color: var(--blue); }
+    :root[data-theme="light"] .notice.error,
+    :root[data-theme="light"] .comment-status.error { color: #b3263c; }
+    .comment-section { border-top-color: var(--line); }
+    .comment-item {
+      border-color: var(--line);
+      border-radius: 10px;
+      background: var(--surface-highlight);
+    }
+    .comment-form button {
+      border-radius: 999px;
+      border-color: var(--accent-border);
+      background: var(--surface-highlight);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .comment-form button:hover:not(:disabled) { transform: translateY(-1px); }
+    .empty-state {
+      border-color: var(--line);
+      border-radius: 16px;
+      background: var(--surface-highlight);
+    }
+    footer { border-top-color: var(--line); }
+
+    @media (max-width: 620px) {
+      .intro { margin-top: 14px; padding: 30px 22px; border-radius: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="../" aria-label="Story Archive home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="19" stroke="currentColor" stroke-opacity=".38" stroke-width="1"/>
+          <ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(-38 24 24)" stroke="currentColor" stroke-opacity=".72" stroke-width="1"/>
+          <ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(38 24 24)" stroke="currentColor" stroke-opacity=".72" stroke-width="1"/>
+          <path d="M24 7.5 28.2 19 40.5 24 28.2 29 24 40.5 19.8 29 7.5 24 19.8 19 24 7.5Z" fill="currentColor"/>
+          <circle cx="24" cy="24" r="5.2" fill="var(--panel-background)" stroke="var(--gold)" stroke-width="1"/>
+          <circle cx="24" cy="24" r="1.7" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-kicker">Kingdom Hearts</span>
+        <strong class="brand-name">Story Archive</strong>
+      </span>
+    </a>
+    <nav aria-label="Page navigation">
+      <a href="../#timeline">Story timeline</a>
+      <a href="./" aria-current="page">Community wiki</a>
+      <select class="accent-picker" id="accent-picker" aria-label="Accent color palette">
+        <option value="classic">Classic</option>
+        <option value="violet">Amethyst</option>
+        <option value="rose">Rose</option>
+        <option value="mint">Mint</option>
+        <option value="ocean">Ocean</option>
+        <option value="sunset">Sunset</option>
+      </select>
+      <button class="theme-toggle" id="theme-toggle" type="button">Switch to light mode</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow">A shared space for the community</div>
+      <h1 id="page-title">The open pages</h1>
+      <p>This wiki is separate from the curated story archive. Browse community pages and leave comments without creating an account. Comments are shared when the live wiki service is connected.</p>
+      <ol class="steps" aria-label="How to use the community wiki">
+        <li><strong>Browse and search</strong><span>Explore community pages by category or keyword.</span></li>
+        <li><strong>Join the discussion</strong><span>Leave a public comment on any shared page. No account is needed.</span></li>
+      </ol>
+      <div class="notice" id="status-message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="soundtrack-player" aria-labelledby="soundtrack-title">
+      <div>
+        <p class="eyebrow">Official soundtrack · Yoko Shimomura</p>
+        <h2 id="soundtrack-title">The Other Promise</h2>
+      </div>
+      <iframe
+        title="Apple Music player for The Other Promise by Yoko Shimomura"
+        src="https://embed.music.apple.com/us/album/the-other-promise/1669111674?i=1669116600"
+        width="100%"
+        height="175"
+        loading="lazy"
+        allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"></iframe>
+      <p>If the player does not load, <a href="https://music.apple.com/us/album/the-other-promise/1669111674?i=1669116600" target="_blank" rel="noopener noreferrer">open The Other Promise on Apple Music</a>.</p>
+    </section>
+
+    <section aria-labelledby="pages-heading">
+      <div class="section-heading">
+        <h2 id="pages-heading">Community pages</h2>
+        <span id="page-count"></span>
+      </div>
+      <div class="wiki-tools" role="search" aria-label="Search community pages">
+        <select class="category-filter" id="category-filter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option value="Characters">Characters</option>
+          <option value="Worlds">Worlds</option>
+          <option value="Organizations">Organizations</option>
+          <option value="Lore">Lore</option>
+        </select>
+        <input class="wiki-search" id="wiki-search" type="search" placeholder="Search community pages…" aria-label="Search community pages">
+      </div>
+      <div class="page-list" id="page-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Unofficial fan-made community space. Kingdom Hearts and its characters belong to their respective rights holders. Be kind, cite sources, and avoid sharing personal information.</div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.querySelector("#theme-toggle");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const accentPicker = document.querySelector("#accent-picker");
+    const accentOptions = ["classic", "violet", "rose", "mint", "ocean", "sunset"];
+
+    function applyTheme(theme) {
+      const lightMode = theme === "light";
+      root.dataset.theme = lightMode ? "light" : "dark";
+      themeToggle.textContent = lightMode ? "Switch to dark mode" : "Switch to light mode";
+      themeMeta.content = lightMode ? "#f4f7fc" : "#091124";
+    }
+
+    function applyAccent(accent) {
+      if (!accentOptions.includes(accent)) return;
+      root.dataset.accent = accent;
+      accentPicker.value = accent;
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const theme = root.dataset.theme === "light" ? "dark" : "light";
+      applyTheme(theme);
+      try {
+        localStorage.setItem("kh-story-archive-theme", theme);
+      } catch (_) {}
+    });
+
+    accentPicker.addEventListener("change", () => {
+      applyAccent(accentPicker.value);
+      try {
+        localStorage.setItem("kh-story-archive-accent", accentPicker.value);
+      } catch (_) {}
+    });
+
+    applyTheme(root.dataset.theme === "light" ? "light" : "dark");
+    applyAccent(root.dataset.accent ?? "classic");
+  </script>
+  <script src="./config.js"></script>
+  <script type="module">
+    const config = window.WIKI_SUPABASE_CONFIG ?? {};
+    const configured = Boolean(config.url && config.anonKey);
+    const statusMessage = document.querySelector("#status-message");
+    const pageList = document.querySelector("#page-list");
+    const pageCount = document.querySelector("#page-count");
+    const searchInput = document.querySelector("#wiki-search");
+    const categoryFilter = document.querySelector("#category-filter");
+    let currentPages = [];
+    let supabase = null;
+    const commentCache = new Map();
+    const commentRequests = new Map();
+    const previewPages = [
+      {
+        id: "preview-worlds",
+        title: "Worlds and their hearts",
+        content: "Each world has its own story, but the people who travel between them carry their friendships and memories along. This preview page is a sample, not a shared wiki entry.",
+        category: "Worlds",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-wayfinder-trio",
+        title: "The Wayfinder Trio",
+        content: "Terra, Aqua, and Ventus train together and promise to stay connected. Their separate journeys become one of the stories that shapes the wider archive.",
+        category: "Characters",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-sora",
+        title: "Sora",
+        content: "Sora is the central Keyblade wielder of the series, known for his optimism, compassion, and willingness to reach into darkness to bring friends home.",
+        category: "Characters",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-keyblade",
+        title: "Keyblades",
+        content: "Keyblades are mystical weapons that resemble oversized keys. They can lock or unlock pathways, dispel darkness, and choose wielders through a ceremony or inherited bond.",
+        category: "Lore",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-organization",
+        title: "Organization XIII",
+        content: "Organization XIII is a group of Nobodies seeking hearts of their own. Its members use specialized powers and pursue Kingdom Hearts through missions across many worlds.",
+        category: "Organizations",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-hearts",
+        title: "Hearts and connections",
+        content: "Hearts link the characters across distance, memory, and form. A heart can be lost or divided, but bonds of friendship repeatedly guide characters toward reunion.",
+        category: "Lore",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-destiny-islands",
+        title: "Destiny Islands",
+        content: "A peaceful island home shaped by Sora, Riku, and Kairi's childhood dreams. The islands become a recurring symbol of belonging and the path back to one another.",
+        category: "Worlds",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-master-xehanort",
+        title: "Master Xehanort",
+        content: "The principal architect of the Dark Seeker Saga seeks to bring about a Keyblade War and prove the balance of light and darkness by forcing a final conflict.",
+        category: "Characters",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-master-of-masters",
+        title: "The Master of Masters",
+        content: "The founder of the Foreteller era gave five apprentices roles in the coming conflict, passed a secret assignment to Luxu, and disappeared behind a web of prophecies.",
+        category: "Characters",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-ephemer",
+        title: "Ephemer",
+        content: "Ephemer befriends the Player in Union χ and investigates Daybreak Town's true history. His surviving legacy becomes the foundation of Scala ad Caelum.",
+        category: "Characters",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-skuld",
+        title: "Skuld",
+        content: "Skuld is a Union χ wielder who joins Ephemer and the Player in resisting the foretold disaster. After the Keyblade War, she searches for the scattered Union leaders.",
+        category: "Characters",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-foretellers",
+        title: "The Five Foretellers",
+        content: "Ira, Invi, Aced, Gula, and Ava lead five unions under a Book of Prophecies. Ava protects the Dandelions, while Ira, Aced, Gula, and Invi fall into increasing distrust.",
+        category: "Characters",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-dandelions",
+        title: "The Dandelions",
+        content: "Ava recruits selected Union χ wielders to survive the Keyblade War and preserve the light in a new world. Their scattered leaders later include Skuld, Brain, Ephemer, Lauriam, and Elrena.",
+        category: "Organizations",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-dark-road-era",
+        title: "Xehanort and Eraqus",
+        content: "Dark Road follows Xehanort and Eraqus from Scala ad Caelum as classmates investigating disappearing wielders. Their opposing responses to that darkness and loss shape the next century.",
+        category: "Lore",
+        updated_at: new Date().toISOString()
+      },
+      {
+        id: "preview-scala",
+        title: "Scala ad Caelum",
+        content: "The city is the setting of Dark Road and later becomes a major center of Keyblade Masters. Its era, architecture, and records preserve fragments of the Union and First Keyblade War.",
+        category: "Worlds",
+        updated_at: new Date().toISOString()
+      }
+    ];
+
+    function showStatus(message, isError = false) {
+      statusMessage.textContent = message;
+      statusMessage.classList.toggle("error", isError);
+    }
+
+    function formatDate(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "recently";
+      return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(date);
+    }
+
+    function renderComments(list, comments, summary) {
+      list.replaceChildren();
+      comments.forEach((comment) => {
+        const item = document.createElement("li");
+        item.className = "comment-item";
+        const meta = document.createElement("div");
+        meta.className = "comment-meta";
+        meta.textContent = `${comment.author} · ${formatDate(comment.created_at)}`;
+        const content = document.createElement("p");
+        content.textContent = comment.content;
+        item.append(meta, content);
+        list.append(item);
+      });
+      summary.textContent = `Comments (${comments.length})`;
+      if (comments.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "comment-meta";
+        empty.textContent = "No comments yet.";
+        list.append(empty);
+      }
+    }
+
+    async function loadComments(pageId, list, summary, status) {
+      const cached = commentCache.get(pageId);
+      if (cached) {
+        renderComments(list, cached, summary);
+        status.classList.remove("error");
+        status.textContent = "";
+        return;
+      }
+
+      status.classList.remove("error");
+      status.textContent = "Loading comments…";
+      let request;
+      try {
+        request = commentRequests.get(pageId);
+        if (!request) {
+          request = (async () => {
+            const { data, error } = await supabase
+              .from("wiki_comments")
+              .select("id, author, content, created_at")
+              .eq("page_id", pageId)
+              .order("created_at", { ascending: true });
+            if (error) throw error;
+            return Array.isArray(data) ? data : [];
+          })();
+          commentRequests.set(pageId, request);
+        }
+        const comments = await request;
+        commentCache.set(pageId, comments);
+        if (list.isConnected) renderComments(list, comments, summary);
+        status.textContent = "";
+      } catch {
+        status.textContent = "Comments could not be loaded. Please try again.";
+        status.classList.add("error");
+      } finally {
+        if (commentRequests.get(pageId) === request) commentRequests.delete(pageId);
+      }
+    }
+
+    function createCommentSection(page) {
+      const section = document.createElement("details");
+      section.className = "comment-section";
+      const summary = document.createElement("summary");
+      summary.textContent = "Comments";
+      const list = document.createElement("ul");
+      list.className = "comment-list";
+      list.dataset.pageId = String(page.id);
+      const status = document.createElement("p");
+      status.className = "comment-status";
+
+      if (!supabase || String(page.id).startsWith("preview-")) {
+        status.textContent = "Comments are available on shared pages when the live wiki service is configured.";
+        section.append(summary, status);
+        return section;
+      }
+
+      const form = document.createElement("form");
+      form.className = "comment-form";
+      const author = document.createElement("input");
+      author.name = "author";
+      author.type = "text";
+      author.placeholder = "Your name";
+      author.setAttribute("aria-label", "Your name");
+      author.maxLength = 40;
+      author.required = true;
+      const content = document.createElement("textarea");
+      content.name = "content";
+      content.placeholder = "Add a comment…";
+      content.setAttribute("aria-label", "Comment");
+      content.maxLength = 2000;
+      content.required = true;
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.textContent = "Post comment";
+      form.append(author, content, submit);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const values = new FormData(form);
+        const comment = {
+          page_id: String(page.id),
+          author: String(values.get("author") ?? "").trim(),
+          content: String(values.get("content") ?? "").trim()
+        };
+        if (!comment.author || !comment.content) {
+          status.textContent = "Enter your name and a comment before posting.";
+          status.classList.add("error");
+          return;
+        }
+
+        submit.disabled = true;
+        status.classList.remove("error");
+        status.textContent = "Posting comment…";
+        try {
+          const { data, error } = await supabase
+            .from("wiki_comments")
+            .insert(comment)
+            .select("id, author, content, created_at")
+            .single();
+          if (error) throw error;
+          const comments = commentCache.get(comment.page_id) ?? [];
+          if (!comments.some((existing) => existing.id === data.id)) comments.push(data);
+          commentCache.set(comment.page_id, comments);
+          renderComments(list, comments, summary);
+          form.reset();
+          status.textContent = "Your comment was posted.";
+        } catch {
+          status.textContent = "Your comment could not be posted. Please try again.";
+          status.classList.add("error");
+        } finally {
+          submit.disabled = false;
+        }
+      });
+      section.addEventListener("toggle", () => {
+        if (section.open) loadComments(String(page.id), list, summary, status);
+      });
+      section.append(summary, list, form, status);
+      return section;
+    }
+
+    searchInput.addEventListener("input", () => renderPages(currentPages));
+    categoryFilter.addEventListener("change", () => renderPages(currentPages));
+
+    function renderPages(pages) {
+      currentPages = pages;
+      pageList.replaceChildren();
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+      const visiblePages = pages.filter((page) => {
+        const categoryMatches = category === "all" ||
+          (page.category ?? "Lore") === category;
+        const haystack = `${page.title ?? ""} ${page.content ?? ""}`.toLowerCase();
+        return categoryMatches && (!query || haystack.includes(query));
+      });
+      pageCount.textContent = `${visiblePages.length} ${visiblePages.length === 1 ? "page" : "pages"}`;
+
+      if (visiblePages.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "No community pages match that search.";
+        pageList.append(empty);
+        return;
+      }
+
+      for (const page of visiblePages) {
+        const card = document.createElement("article");
+        card.className = "page-card";
+        const visual = document.createElement("div");
+        visual.className = "page-art";
+        const pageCategory = page.category ?? "Lore";
+        visual.dataset.category = pageCategory;
+        visual.dataset.mark = ({ Characters: "✦", Worlds: "◉", Organizations: "◆", Lore: "⌁" })[pageCategory] ?? "✦";
+        visual.setAttribute("role", "img");
+        visual.setAttribute("aria-label", `Illustrative ${pageCategory.toLowerCase()} artwork`);
+        const categoryLabel = document.createElement("span");
+        categoryLabel.className = "page-category";
+        categoryLabel.textContent = page.category ?? "Community";
+        const title = document.createElement("h3");
+        title.textContent = page.title;
+        const content = document.createElement("p");
+        content.className = "page-content";
+        content.textContent = page.content;
+        const meta = document.createElement("div");
+        meta.className = "page-meta";
+        meta.textContent = `Updated ${formatDate(page.updated_at)}`;
+        card.append(visual, categoryLabel, title, content, meta, createCommentSection(page));
+        pageList.append(card);
+      }
+    }
+
+    if (!configured) {
+      renderPages(previewPages);
+      showStatus("Showing read-only sample pages. Configure the public wiki source to load shared pages.");
+    } else {
+      try {
+        const modulePromise = import("https://esm.sh/@supabase/supabase-js@2");
+        const timeoutPromise = new Promise((_, reject) => {
+          setTimeout(() => reject(new Error("Live page request timed out")), 8000);
+        });
+        const { createClient } = await Promise.race([modulePromise, timeoutPromise]);
+        supabase = createClient(config.url, config.anonKey);
+        const liveRequest = supabase
+          .from("wiki_pages")
+          .select("id, title, content, category, updated_at")
+          .order("updated_at", { ascending: false });
+        const { data, error } = await Promise.race([liveRequest, timeoutPromise]);
+        if (error) throw error;
+        renderPages(Array.isArray(data) ? data : previewPages);
+        supabase
+          .channel("wiki-comments-live")
+          .on("postgres_changes", { event: "*", schema: "public", table: "wiki_pages" }, async () => {
+            const { data: pages, error: pagesError } = await supabase
+              .from("wiki_pages")
+              .select("id, title, content, category, updated_at")
+              .order("updated_at", { ascending: false });
+            if (!pagesError) renderPages(Array.isArray(pages) ? pages : previewPages);
+          })
+          .on("postgres_changes", { event: "INSERT", schema: "public", table: "wiki_comments" }, async (payload) => {
+            const pageId = payload.new?.page_id;
+            if (typeof pageId !== "string") return;
+            const pending = commentRequests.get(pageId);
+            if (pending) await pending;
+            commentCache.delete(pageId);
+            pageList.querySelectorAll(".comment-list").forEach((list) => {
+              if (list.dataset.pageId !== pageId) return;
+              const section = list.closest(".comment-section");
+              const summary = section?.querySelector("summary");
+              const status = section?.querySelector(".comment-status");
+              if (section?.open && summary && status) loadComments(pageId, list, summary, status);
+            });
+          })
+          .subscribe((status) => {
+            if (status !== "CHANNEL_ERROR" && status !== "TIMED_OUT" && status !== "CLOSED") return;
+            pageList.querySelectorAll(".comment-section[open] .comment-status").forEach((message) => {
+              message.textContent = "Live updates are unavailable. Refresh to see new comments.";
+            });
+          });
+      } catch (error) {
+        renderPages(previewPages);
+        showStatus("The live community pages are unavailable right now. Showing read-only sample pages instead.", true);
+      }
+    }
+  </script>
+</body>
+</html>
