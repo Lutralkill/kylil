@@ -2,12 +2,191 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=./">
-  <meta name="robots" content="noindex">
-  <title>Story Archive</title>
-  <link rel="canonical" href="./">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Prompt and Change Archive</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080d18; --panel:#111827; --line:#26344d; --text:#edf3ff; --muted:#aab7cd; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(1500px,calc(100% - 32px)); margin:32px auto 64px; }
+    h1 { margin:0 0 8px; font-size:clamp(1.7rem,4vw,3rem); }
+    .subtitle { color:var(--muted); margin:0 0 22px; }
+    .toolbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:14px; }
+    #search { width:min(520px,100%); padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:#0d1525; color:var(--text); }
+    #count { color:var(--muted); }
+    .archive-action { padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:#0d1525; color:var(--text); text-decoration:none; cursor:pointer; font:inherit; }
+    .archive-action:hover { background:#172238; }
+    #copy-status { color:var(--muted); }
+    @media print {
+      body { background:#fff; color:#000; }
+      .toolbar { display:none; }
+      .table-wrap { overflow:visible; border:0; }
+      table { min-width:0; font-size:9pt; }
+      th { position:static; background:#eee; color:#000; }
+      td, th { border:1px solid #999; }
+    }
+    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:10px; }
+    table { width:100%; border-collapse:collapse; min-width:980px; }
+    th,td { padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { position:sticky; top:0; background:#0d1525; z-index:1; }
+    th:nth-child(1), td:nth-child(1) { width:58px; text-align:right; }
+    th:nth-child(2), td:nth-child(2) { width:145px; }
+    th:nth-child(3), td:nth-child(3) { width:320px; }
+    th:nth-child(4), td:nth-child(4) { width:420px; }
+    tbody tr:nth-child(even) { background:rgba(255,255,255,.025); }
+    tbody tr:hover { background:rgba(120,170,255,.08); }
+    code { color:#b9cced; font-size:.82rem; }
+  </style>
 </head>
 <body>
-  <p>The Story Archive has moved to <a href="./">the home page</a>.</p>
+  <main>
+    <h1>AI Prompt &amp; Change Archive</h1>
+    <p class="subtitle">Website development history: feature requests, design iterations, and fixes. Repeated entries and website-use tutorials are excluded.</p>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search prompts, results, dates, or session IDs" aria-label="Search archive">
+      <span id="count"></span>
+      <button class="archive-action" id="copy-table" type="button">Copy table</button>
+      <a class="archive-action" href="./AI-Prompt-Change-Archive.docx" download="AI-Prompt-Change-Archive.docx">Download Word</a>
+      <span id="copy-status" role="status" aria-live="polite"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Date</th><th>Session</th><th>Prompt</th><th>Result / Changes Made</th></tr></thead>
+        <tbody id="rows">
+<tr><td>1</td><td>2026-12-03 19:57</td><td><code>dc257115-101b-42b7-b54d-ff36449246ac</code></td><td>make code for a Kingdom Hearts wiki with only story elements and add images from the games showing the exents</td><td>Created a responsive, story-only Kingdom Hearts timeline with spoiler notices, story filters, and search in mywebsite.html. The visuals are original CSS illustrations; the page explains how to add game screenshots you have permission to use.<br><br>Validation passed: HTML parsing, embedded JavaScript syntax check, and `git diff --check`.</td></tr>
+<tr><td>2</td><td>2026-12-03 19:58</td><td><code>dc257115-101b-42b7-b54d-ff36449246ac</code></td><td>make image screenshots from the dev&#x27;s page of Kingdom Hearts</td><td>I can’t copy or create Kingdom Hearts game screenshots from a developer’s website. The page already uses original placeholder illustrations and supports adding screenshots you have permission to use via `--story-image` in mywebsite.html.</td></tr>
+<tr><td>3</td><td>2026-12-03 20:01</td><td><code>eb1ebe93-b755-447e-a944-85968a5c1093</code></td><td>make the timeline in chronological order starting from Union Cross</td><td>Reordered the timeline to start with *Union χ*, followed by *Dark Road* and *Birth by Sleep*. Moved *0.2 Birth by Sleep* after *Birth by Sleep* and before *Kingdom Hearts*, then kept the later entries in story order in mywebsite.html.<br><br>Verified the timeline order, JavaScript syntax, and `git diff --check`.</td></tr>
+<tr><td>4</td><td>2026-12-03 20:18</td><td><code>768c2ba1-fb41-42cd-abd1-795d6ffae827</code></td><td>make a good background based on Kingdom Hearts and make a link to the current code that leads to a new wiki, make the website live-service so that other people can update it in a seperate space from the main one</td><td>No assistant result was recorded for this turn.</td></tr>
+<tr><td>5</td><td>2026-12-03 20:19</td><td><code>768c2ba1-fb41-42cd-abd1-795d6ffae827</code></td><td>make the process more clear and be able to onlyy view the website as a guest with a sign-in system, make the url more clear</td><td>Updated the site with a clearer **guest → sign in → contribute** flow. Guests can read pages without an account; email-link sign-in reveals the controls to add or edit pages.<br><br>The wiki now has the clearer **`/community-wiki/`** route, linked from the archive. Its guest access, editing permissions, revision history, and live updates use Supabase, separate from the curated timeline.<br><br>Validated the HTML structure, JavaScript syntax, and wiki link target. **Live shared data still needs setup:** add your Supabase URL and public key, run the schema, and deploy both pages. Instructions are in README.md.<br><br>- Main archive<br>- Community wiki<br>- Supabase schema</td></tr>
+<tr><td>6</td><td>2026-12-03 20:25</td><td><code>768c2ba1-fb41-42cd-abd1-795d6ffae827</code></td><td>make the enter website require little to no setup</td><td>The site now opens without backend credentials or build steps. Run `python3 -m http.server` from the project folder and visit `http://localhost:8000/mywebsite.html`. The community wiki starts in **read-only guest preview mode** with sample pages.<br><br>To enable shared sign-in and live edits, Supabase setup is still required: run the SQL once and add the project URL and public key in config.js. The README has the steps.<br><br>HTML, JavaScript, and wiki-route checks pass.</td></tr>
+<tr><td>7</td><td>2026-12-04 19:45</td><td><code>bafe9159-c5b3-4a54-9913-7d52c722c051</code></td><td>make the website appear as .com instead of .html and add the option of color changing the page with a dark and light mode, remove liveservice</td><td>- Added a root index.html so the site opens without an `.html` suffix; mywebsite.html redirects to it. A custom `.com` domain still requires hosting and DNS setup.<br>- Added a dark/light mode toggle to the archive.<br>- Removed realtime wiki updates and status UI. Sign-in and page editing remain; rerun schema.sql to remove the existing realtime publication.<br>- Updated README.md with the new URL and setup notes.<br><br>Validated HTML and JavaScript syntax, checked for stale realtime references, and ran `git diff --check`.</td></tr>
+<tr><td>8</td><td>2026-12-04 19:51</td><td><code>bafe9159-c5b3-4a54-9913-7d52c722c051</code></td><td>remove the sign-in function and add a voting system that rotates every day like favorite kh game or favorite kh character, then make the page background based on Ventus, Vanitas, and Roxas</td><td>- Removed wiki sign-in and editing; the community wiki is now read-only in community-wiki/index.html.<br>- Added an alternating daily poll for favorite KH games and characters. It rotates at midnight UTC; votes are stored only in the visitor’s browser and aren’t shared.<br>- Updated the archive background with Ventus-inspired blue, Vanitas-inspired red, and Roxas-inspired violet accents in index.html. Updated README.md to explain the changes.<br><br>HTML/JavaScript syntax checks and a test of voting and next-day rotation passed.</td></tr>
+<tr><td>9</td><td>2026-12-04 20:09</td><td><code>bafe9159-c5b3-4a54-9913-7d52c722c051</code></td><td>change the website name to be .com instead of .html and check for errors</td><td>Prepared the repo for `kings.com`: added a `CNAME`, set the canonical URL in index.html, and updated README.md. The root page already serves without an `.html` suffix, and the old mywebsite.html redirects to it.<br><br>**The domain isn’t live yet:** GitHub Pages is not enabled for this repository, and GitHub denied permission to enable it (403). A repository admin needs to enable Pages from `main` and configure the domain’s DNS to point to GitHub Pages.<br><br>Markup and JavaScript syntax, internal links, and whitespace checks passed.</td></tr>
+<tr><td>10</td><td>2026-12-07 19:38</td><td><code>a3628bf9-7a54-4835-a7ee-4fd39fdd83f0</code></td><td>add images to the website</td><td>Added 12 original SVG artworks to the story timeline cards in index.html. Updated the labels and removed the placeholder instructions. Verified the page serves successfully with HTTP 200.</td></tr>
+<tr><td>11</td><td>2026-12-07 19:50</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>make sure website works 100% of the time</td><td>Updated the website for stronger reliability:<br><br>- Theme preference now persists safely across visits.<br>- Daily poll uses UTC consistently and refreshes when the tab becomes visible.<br>- Community wiki falls back to preview pages if live data is unavailable or times out.<br>- Improved handling for blocked storage and invalid dates.<br><br>Verified both pages return HTTP 200 and JavaScript passes syntax checks.</td></tr>
+<tr><td>12</td><td>2026-12-07 19:53</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>make votes public</td><td>Votes are now configured for public Supabase-backed counting.<br><br>- Shared vote counts appear beside poll options.<br>- Browser IDs prevent repeated voting.<br>- Public backend setup is documented in README.md.<br>- Supabase credentials belong in config.js.<br><br>Without configured Supabase credentials, the site clearly identifies voting as local-only.</td></tr>
+<tr><td>13</td><td>2026-12-07 19:55</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>make the best images you&#x27;re allowed to for the website</td><td>Enhanced the artwork with:<br><br>- A new original glowing heart constellation hero illustration<br>- Better vignette and atmospheric overlays<br>- Subtle zoom and color effects on hover<br>- Consistent original SVG artwork throughout the timeline<br><br>The site remains available at http://localhost:4173.</td></tr>
+<tr><td>14</td><td>2026-12-07 19:58</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>add more voting options</td><td>Added more voting options:<br><br>- 15 Kingdom Hearts games or releases<br>- 20 characters<br>- Expanded both daily poll categories<br><br>The site remains available at http://localhost:4173.</td></tr>
+<tr><td>15</td><td>2026-12-07 20:00</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>make the ui like a traditional wiki</td><td>Converted the UI to a traditional wiki layout:<br><br>- Added a sticky left navigation sidebar<br>- Article-style header and content area<br>- Simplified article tabs and navigation<br>- Added wiki-style category links<br>- Improved responsive behavior for mobile<br><br>Verified the updated page is serving and JavaScript syntax is valid.</td></tr>
+<tr><td>16</td><td>2026-12-07 20:00</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>add a power scale section</td><td>Added a responsive Power Scale section with:<br><br>- S, A, B, and C character tiers<br>- Major Kingdom Hearts character examples<br>- A clear subjective-ranking disclaimer<br>- Sidebar and top navigation links<br>- Mobile-friendly tier layout</td></tr>
+<tr><td>17</td><td>2026-12-07 20:03</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>add more to community wiki</td><td>Expanded the Community Wiki with:<br><br>- Eight local preview pages<br>- Character, world, organization, and lore categories<br>- Search and category filtering<br>- Responsive two-column page layout<br>- Live page count<br>- Empty-state handling<br><br>Verified the community wiki route and JavaScript syntax successfully.</td></tr>
+<tr><td>18</td><td>2026-12-07 20:06</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>add more lore to the whole cast</td><td>Added a new Cast Lore archive with:<br><br>- 21 major character entries<br>- Heroes, villains, Nobodies, replicas, and Masters<br>- Relationships, identities, and story turning points<br>- Wiki navigation links<br>- Responsive two-column layout<br><br>Verified the home and community wiki routes return successfully.</td></tr>
+<tr><td>19</td><td>2026-12-07 20:11</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>incorporate union cross and dark road lore into characters that appeasred in those games</td><td>Added Union χ and Dark Road lore throughout the cast:<br><br>- Added Ephemer, Skuld, Brain, Luxu, the Foretellers, Dandelions, and Chirithy<br>- Added Dark Road characters Hermod, Bragi, Urd, and Vor<br>- Expanded Xehanort, Eraqus, Strelitzia, Lauriam, and Elrena lore<br>- Updated the timeline entries<br>- Added Union χ and Dark Road pages to the Community Wiki<br><br>Verified the scripts and both website routes.</td></tr>
+<tr><td>20</td><td>2026-12-07 20:16</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>add a tier for lower wielders</td><td>Added a new **D — Lower Wielders** tier with:<br><br>- Union χ characters<br>- Dark Road students<br>- Chirithy<br>- The Player<br>- Dandelion and Foreteller representatives<br><br>Updated the power-scale layout to accommodate the longer tier label.</td></tr>
+<tr><td>21</td><td>2026-12-07 20:27</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>make a theories section</td><td>Added a dedicated Theories section featuring:<br><br>- Strelitzia and Quadratum<br>- Luxu and the Master of Masters<br>- Foreteller reincarnation<br>- Dark Road students<br>- Ava&#x27;s future role<br>- The next saga’s reality-shifting plot<br><br>Each theory includes evidence, confidence, unknowns, or counterpoints.</td></tr>
+<tr><td>22</td><td>2026-12-07 20:29</td><td><code>c12d33fa-6586-4963-94db-c0c982edd707</code></td><td>make an option to make new theories</td><td>Added a theory creator to the Theories section:<br><br>- Title and confidence fields<br>- Evidence and counterpoint fields<br>- Save and remove controls<br>- Browser-local persistence<br>- New theories appear immediately in the theory grid<br>- Validation and status feedback<br><br>The site is still available at http://localhost:4173.</td></tr>
+<tr><td>23</td><td>2026-12-08 19:48</td><td><code>95070bf7-30f0-48ad-a405-850a4aa73a7d</code></td><td>make the website live service with no setup and add a comment section to wikis</td><td>Added per-page comment sections to the community wiki, with shared Supabase comments, realtime updates, and safe text rendering. Added the table, RLS policy, and Realtime setup instructions to README.md.<br><br>**Shared comments aren’t live yet:** config.js is still blank because the supplied backend values weren’t valid, and the comments SQL hasn’t been applied. The site’s existing hosting wasn’t changed. Validation passed: JavaScript syntax check and `git diff --check`.<br><br>Anonymous comments are public, with length limits but no account-based moderation or spam prevention.</td></tr>
+<tr><td>24</td><td>2026-12-08 20:15</td><td><code>95070bf7-30f0-48ad-a405-850a4aa73a7d</code></td><td>apply all live service features in the website</td><td>Implemented the site’s shared-service features: Supabase-backed wiki pages and comments, shared theory submissions, and realtime updates for comments, theories, and poll counts. Added a one-run schema/seed script at setup.sql, updated index.html, community-wiki/index.html, and documented setup in README.md.<br><br>**They aren’t live yet.** The Supabase config is blank, and the supplied backend values weren’t valid. GitHub Pages also returns 404 for this repo; `kings.com` currently redirects to NBA. I left those external settings unchanged rather than point the site at an unverified backend or domain. The README explains what’s needed to activate the service.<br><br>JavaScript syntax and diff checks pass. I couldn’t run the SQL against a database because no Supabase project is configured.</td></tr>
+<tr><td>25</td><td>2026-12-08 20:01</td><td><code>075ac5e8-af72-41f3-baf7-2337ad9a3180</code></td><td>add all live service featiures and add better images</td><td>Added:<br>- Live realtime updates for wiki pages, comments, theories, and polls.<br>- Realtime publication for `wiki_pages` in setup.sql.<br>- Enhanced story and community wiki artwork.<br>- Improved category visuals for wiki cards.<br>- Updated live-service documentation in README.md.<br>- Verified both pages load locally and JavaScript syntax passes.</td></tr>
+<tr><td>26</td><td>2026-12-08 20:05</td><td><code>075ac5e8-af72-41f3-baf7-2337ad9a3180</code></td><td>improve design and color of the website</td><td>Updated the site with a coordinated midnight, champagne, and cyan palette, clearer visual hierarchy, softer panels, rounded cards, and refined hover and focus states. The homepage light theme remains supported.<br><br>Validated both pages serve successfully, their CSS parses, and inline JavaScript syntax checks pass.<br><br>Files: index.html · community-wiki/index.html</td></tr>
+<tr><td>27</td><td>2026-12-08 20:08</td><td><code>075ac5e8-af72-41f3-baf7-2337ad9a3180</code></td><td>add color options for light and dark mode</td><td>Added a **Color palette** selector with Classic, Amethyst, Rose, and Mint options. Each palette has colors tuned for both light and dark modes, and your choices persist across the archive and community wiki. The wiki now has a matching light/dark toggle.<br><br>Verified both pages load, stylesheets parse, and inline scripts pass syntax checks.<br><br>Updated index.html and community-wiki/index.html.</td></tr>
+<tr><td>28</td><td>2026-12-08 20:10</td><td><code>582e3b7a-27a3-489f-a916-e083d7430d58</code></td><td>make the colors clearer</td><td>No assistant result was recorded for this turn.</td></tr>
+<tr><td>29</td><td>2026-12-08 20:11</td><td><code>582e3b7a-27a3-489f-a916-e083d7430d58</code></td><td>add more colors when you&#x27;re done</td><td>Updated both pages with clearer text contrast and brighter dark/light palettes.<br><br>Added two accent choices:<br>- Ocean<br>- Sunset</td></tr>
+<tr><td>30</td><td>2026-12-08 20:14</td><td><code>582e3b7a-27a3-489f-a916-e083d7430d58</code></td><td>make a better background and make colors clearer by affecting the page for both modes</td><td>Updated the background and color contrast for both dark and light modes on the home page and community wiki.<br><br>Also improved:<br>- Page background depth<br>- Panel and card contrast<br>- Body text and secondary text<br>- Borders and input fields<br>- Light-mode decorative background elements</td></tr>
+<tr><td>31</td><td>2026-12-08 20:17</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>make a better background based on Dive to the Heart in KH2 Roxas fight</td><td>No assistant result was recorded for this turn.</td></tr>
+<tr><td>32</td><td>2026-12-08 20:18</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>\</td><td>Updated the homepage background with a subtle stained-glass medallion, twilight gold/blue panes, and concentric rings inspired by Roxas’s Dive to the Heart arena. It adapts for light mode and uses no external artwork.<br><br>Validated HTML parsing and `git diff --check`. Updated index.html.</td></tr>
+<tr><td>33</td><td>2026-12-08 20:20</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>make the background based on Orginization 13</td><td>Reworked the background in index.html with a near-black sky, pale moon, and subtle crimson haze inspired by Organization XIII. Light mode keeps a muted version of the same palette.<br><br>HTML parsing and `git diff --check` pass.</td></tr>
+<tr><td>34</td><td>2026-12-08 20:22</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>make the background based on Ventus</td><td>Updated the homepage background to a Ventus-inspired blue-and-gold dawn, with a warm central glow and soft wind-like rings. Light mode has a matching, subdued palette. HTML parsing and `git diff --check` pass.<br><br>Changed index.html.</td></tr>
+<tr><td>35</td><td>2026-12-08 20:23</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>light mode is barely readable</td><td>Improved light-mode readability in index.html: darkened primary and secondary text, strengthened borders, made panels solid white, and softened the background decoration. HTML parsing and `git diff --check` pass.</td></tr>
+<tr><td>36</td><td>2026-12-08 20:25</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>light mode is still not readable</td><td>Strengthened light mode again in index.html: darker text and accents, clearer borders, and much subtler background decoration. The updated text colors measure at least 9:1 contrast against white panels; HTML parsing and `git diff --check` pass.</td></tr>
+<tr><td>37</td><td>2026-12-08 20:26</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>make light mode a different color</td><td>No assistant result was recorded for this turn.</td></tr>
+<tr><td>38</td><td>2026-12-08 20:27</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>make the dark mode azure colored and the light mode purple</td><td>Updated the homepage theme in index.html: dark mode is now deep azure, and light mode uses lavender surfaces and purple accents. Light-mode text still meets strong contrast against its panels. HTML parsing and `git diff --check` pass.</td></tr>
+<tr><td>39</td><td>2026-12-08 20:29</td><td><code>ccd9bb10-d439-41e4-90a3-5328652544b7</code></td><td>make the page play rage awakened from KH2 and the lore pages play the other Promise</td><td>Added official Apple Music players for “Rage Awakened” on the main page and “The Other Promise” on the community lore wiki. Playback starts when visitors press play; the embeds also link to Apple Music.<br><br>Both pages parse as HTML, and the embed pages respond. Updated index.html and community-wiki/index.html.</td></tr>
+<tr><td>40</td><td>2026-12-09 19:47</td><td><code>51e0a3dc-2aee-46c2-8baa-30e4c7253421</code></td><td>make the logo better</td><td>Updated the logo on both pages with:<br><br>- A custom orbit-and-star SVG emblem<br>- A stronger two-line wordmark<br>- Accent-aware colors and glow effects<br>- A subtle hover rotation and highlight<br><br>Changes are in index.html and community-wiki/index.html.</td></tr>
+<tr><td>41</td><td>2026-12-09 19:50</td><td><code>51e0a3dc-2aee-46c2-8baa-30e4c7253421</code></td><td>code for opening website permanetly</td><td>Added automatic GitHub Pages deployment in pages.yml. After you push to `main`, it deploys the site without needing your computer or a terminal to stay open.<br><br>One-time setup: in the repository, go to **Settings → Pages → Build and deployment**, choose **GitHub Actions**, and configure `kings.com` DNS to point to GitHub Pages. I also updated the setup steps in README.md. After setup and deployment, the site should be available at https://kings.com.</td></tr>
+<tr><td>42</td><td>2026-12-10 19:37</td><td><code>e2458def-eaa3-42f8-ad30-bc552ab31b69</code></td><td>make a table compiled of every prompt you&#x27;ve had from every session with results, date, prompt, and changes made</td><td>Compiled this prompt archive in mywebsite.html; included prior prompts and recorded assistant results where available.</td></tr>
+<tr><td>43</td><td>2026-12-10 20:17</td><td><code>current</code></td><td>fix issue with not being able to open website.html</td><td>Restored the missing mywebsite.html page and added website.html as a redirect to the homepage. Verified both pages and index.html return HTTP 200 locally.</td></tr>
+<tr><td>44</td><td>2026-12-10 20:19</td><td><code>current</code></td><td>make the archive table downloadable or pastable and readable</td><td>Added a Word download and a copy-table control to the archive, with print-friendly formatting. Generated a Word document containing the archive rows.</td></tr>
+<tr><td>45</td><td>2026-12-10 20:21</td><td><code>current</code></td><td>make the table pastable while making it readable</td><td>Updated copy-table to copy a formatted HTML table for Word, with readable borders and alternating row colors, plus plain-text fallback. Copying honors the active search filter.</td></tr>
+<tr><td>46</td><td>2026-12-10 20:24</td><td><code>current</code></td><td>remove duplicates and website tutorials; keep website development history and add more website progress as we go</td><td>Pruned repeated and support-only entries, retained distinct website development work, and added the recent opening, archive-export, and clipboard improvements. Continue adding relevant website development changes as they are made.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    const input = document.getElementById('search');
+    const rows = [...document.querySelectorAll('#rows tr')];
+    const count = document.getElementById('count');
+    function filterRows() {
+      const query = input.value.toLowerCase().trim();
+      let shown = 0;
+      rows.forEach(row => {
+        const matches = !query || row.textContent.toLowerCase().includes(query);
+        row.hidden = !matches;
+        if (matches) shown++;
+      });
+      count.textContent = `${shown} of ${rows.length} prompts`;
+    }
+    input.addEventListener('input', filterRows);
+    filterRows();
+
+    const copyButton = document.getElementById('copy-table');
+    const copyStatus = document.getElementById('copy-status');
+    copyButton.addEventListener('click', async () => {
+      const headers = [...document.querySelectorAll('thead th')].map(cell => cell.textContent.trim());
+      const visibleRows = rows.filter(row => !row.hidden);
+      const text = [
+        headers.join('\t'),
+        ...visibleRows.map(row =>
+          [...row.cells].map(cell =>
+            cell.innerText.replace(/\r?\n/g, ' ').replace(/\t/g, ' ').trim()
+          ).join('\t')
+        )
+      ].join('\n');
+
+      const escapeHtml = value => value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+      const html = [
+        '<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;font-family:Calibri,Arial,sans-serif;font-size:10pt;">',
+        '<thead><tr style="background:#1f4e78;color:#ffffff;">',
+        ...headers.map(header => `<th style="text-align:left;border:1px solid #808080;padding:6px;">${escapeHtml(header)}</th>`),
+        '</tr></thead><tbody>',
+        ...visibleRows.map((row, rowIndex) => {
+          const background = rowIndex % 2 ? '#edf3f8' : '#ffffff';
+          return '<tr style="background:' + background + ';">' +
+            [...row.cells].map((cell, cellIndex) =>
+              `<td style="border:1px solid #808080;padding:6px;vertical-align:top;${cellIndex === 0 ? 'text-align:right;' : ''}">${escapeHtml(cell.innerText)}</td>`
+            ).join('') + '</tr>';
+        }),
+        '</tbody></table>'
+      ].join('');
+
+      try {
+        if (navigator.clipboard && window.ClipboardItem) {
+          await navigator.clipboard.write([
+            new ClipboardItem({
+              'text/plain': new Blob([text], { type: 'text/plain' }),
+              'text/html': new Blob([html], { type: 'text/html' })
+            })
+          ]);
+        } else {
+          await navigator.clipboard.writeText(text);
+        }
+        copyStatus.textContent = `Copied ${visibleRows.length} filtered rows.`;
+      } catch {
+        const pasteTarget = document.createElement('div');
+        pasteTarget.contentEditable = 'true';
+        pasteTarget.style.position = 'fixed';
+        pasteTarget.style.opacity = '0';
+        pasteTarget.style.pointerEvents = 'none';
+        pasteTarget.innerHTML = html;
+        document.body.appendChild(pasteTarget);
+        const range = document.createRange();
+        range.selectNodeContents(pasteTarget);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        const copied = document.execCommand('copy');
+        selection.removeAllRanges();
+        pasteTarget.remove();
+        copyStatus.textContent = copied
+          ? `Copied ${visibleRows.length} filtered rows.`
+          : 'Copy failed; select the table manually.';
+      }
+    });
+  </script>
 </body>
 </html>
