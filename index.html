@@ -842,6 +842,8 @@
       .controls { align-items: stretch; }
       .search { width: 100%; }
       .story-card { grid-template-columns: 1fr; }
+      .artwork-grid { grid-template-columns: 1fr; }
+      .artwork-card > a { height: 300px; }
       .art { min-height: 190px; }
       .timeline { padding-left: 24px; }
       .timeline::before { left: 5px; }
@@ -989,6 +991,23 @@
     .soundtrack-video { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; }
     .soundtrack-video iframe { display: block; width: 100%; height: 100%; border: 0; }
     .soundtrack-player .youtube-link { color: var(--gold-text); font-size: .9rem; }
+    .artwork-showcase {
+      margin: 0 0 24px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel-background);
+      box-shadow: 0 16px 48px var(--shadow);
+    }
+    .artwork-showcase h2 { margin: 0 0 8px; }
+    .artwork-showcase-intro { margin: 0 0 16px; color: var(--muted); }
+    .artwork-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .artwork-card { min-width: 0; overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card-background); }
+    .artwork-card > a { display: grid; height: 280px; place-items: center; background: var(--input-background); }
+    .artwork-card img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .artwork-card figcaption { padding: 12px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
+    .artwork-card figcaption strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: .95rem; }
+    .artwork-card figcaption a { color: var(--gold-text); }
 
     .power-scale, .cast-lore, .theories, .daily-poll, .controls {
       border-color: var(--line);
@@ -1141,6 +1160,32 @@
       </div>
       <a class="hero-link" href="community-wiki/">Visit the community wiki <span aria-hidden="true">→</span></a>
       <div class="spoiler-note"><span aria-hidden="true">◉</span> Spoilers for every listed game</div>
+    </section>
+
+    <section class="artwork-showcase" aria-labelledby="artwork-showcase-title">
+      <p class="eyebrow">Creator artwork · Tetsuya Nomura</p>
+      <h2 id="artwork-showcase-title">Artwork showcase</h2>
+      <p class="artwork-showcase-intro">Selected Kingdom Hearts illustrations, credited to Tetsuya Nomura. Each image links to its source file on the Kingdom Hearts Wiki.</p>
+      <div class="artwork-grid">
+        <figure class="artwork-card">
+          <a href="https://www.khwiki.com/File:24th_Anniversary_artwork.png" target="_blank" rel="noopener noreferrer">
+            <img src="https://kh.wiki.gallery/images/thumb/7/7a/24th_Anniversary_artwork.png/800px-24th_Anniversary_artwork.png" alt="Kingdom Hearts anniversary artwork by Tetsuya Nomura" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>24th Anniversary</strong>Illustration by Tetsuya Nomura. <a href="https://www.khwiki.com/File:24th_Anniversary_artwork.png" target="_blank" rel="noopener noreferrer">Source file</a></figcaption>
+        </figure>
+        <figure class="artwork-card">
+          <a href="https://www.khwiki.com/File:Axel_%26_Roxas_%2820th_Anniversary%29_Sketch_01.png" target="_blank" rel="noopener noreferrer">
+            <img src="https://kh.wiki.gallery/images/thumb/3/3e/Axel_%26_Roxas_%2820th_Anniversary%29_Sketch_01.png/800px-Axel_%26_Roxas_%2820th_Anniversary%29_Sketch_01.png" alt="Tetsuya Nomura sketch of Axel and Roxas for the Kingdom Hearts 20th Anniversary" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Axel &amp; Roxas · 20th Anniversary</strong>Sketch by Tetsuya Nomura. <a href="https://www.khwiki.com/File:Axel_%26_Roxas_%2820th_Anniversary%29_Sketch_01.png" target="_blank" rel="noopener noreferrer">Source file</a></figcaption>
+        </figure>
+        <figure class="artwork-card">
+          <a href="https://www.khwiki.com/File:Promotional_Art_10_KHUX.png" target="_blank" rel="noopener noreferrer">
+            <img src="https://kh.wiki.gallery/images/8/84/Promotional_Art_10_KHUX.png" alt="Tetsuya Nomura promotional artwork for Kingdom Hearts Union χ's second anniversary" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>Union χ Anniversary</strong>Promotional art by Tetsuya Nomura. <a href="https://www.khwiki.com/File:Promotional_Art_10_KHUX.png" target="_blank" rel="noopener noreferrer">Source file</a></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="soundtrack-player" aria-labelledby="soundtrack-title">
