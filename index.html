@@ -201,6 +201,19 @@
       content: "";
     }
 
+    .story-table-section { margin: 24px 0 32px; }
+    .story-table-section h2 { margin: 0 0 8px; }
+    .story-table-section > p { margin: 0 0 14px; color: var(--muted); }
+    .story-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-background); }
+    .story-table { width: 100%; min-width: 640px; border-collapse: collapse; }
+    .story-table caption { padding: 14px; color: var(--muted); text-align: left; }
+    .story-table th, .story-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .story-table th { color: var(--gold-text); background: var(--input-background); }
+    .story-table tr:nth-child(even) { background: var(--surface-highlight); }
+    .story-table tr[hidden] { display: none; }
+    .story-table th:first-child, .story-table td:first-child { width: 58px; text-align: right; }
+    .story-table td:nth-child(2) { white-space: nowrap; }
+
     body::after {
       position: fixed;
       z-index: -1;
@@ -973,7 +986,9 @@
     }
     .soundtrack-player h2 { margin: 0; }
     .soundtrack-player p { margin: 0; color: var(--muted); font-size: .85rem; }
-    .soundtrack-player iframe { display: block; width: 100%; height: 175px; border: 0; border-radius: 12px; }
+    .soundtrack-video { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; }
+    .soundtrack-video iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .soundtrack-player .youtube-link { color: var(--gold-text); font-size: .9rem; }
 
     .power-scale, .cast-lore, .theories, .daily-poll, .controls {
       border-color: var(--line);
@@ -1130,18 +1145,19 @@
 
     <section class="soundtrack-player" aria-labelledby="soundtrack-title">
       <div>
-        <p class="eyebrow">Official soundtrack · Yoko Shimomura</p>
+        <p class="eyebrow">YouTube · Yoko Shimomura - Topic</p>
         <h2 id="soundtrack-title">Rage Awakened</h2>
       </div>
-      <iframe
-        title="Apple Music player for Rage Awakened by Yoko Shimomura"
-        src="https://embed.music.apple.com/us/album/rage-awakened/1669111674?i=1669117209"
-        width="100%"
-        height="175"
-        loading="lazy"
-        allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
-        sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"></iframe>
-      <p>If the player does not load, <a href="https://music.apple.com/us/album/rage-awakened/1669111674?i=1669117209" target="_blank" rel="noopener noreferrer">open Rage Awakened on Apple Music</a>.</p>
+      <div class="soundtrack-video">
+        <iframe
+          title="YouTube player for Rage Awakened by Yoko Shimomura"
+          src="https://www.youtube-nocookie.com/embed/Aa7SyxcKTbs?rel=0"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <p>Playback starts when you press play. <a class="youtube-link" href="https://www.youtube.com/watch?v=Aa7SyxcKTbs" target="_blank" rel="noopener noreferrer">Open Rage Awakened on YouTube</a>.</p>
     </section>
 
     <section class="power-scale" id="power-scale" aria-labelledby="power-scale-title">
@@ -1315,6 +1331,31 @@
           <input class="search" id="story-search" type="search" placeholder="Search stories…" aria-label="Search story entries">
         </label>
       </div>
+
+      <section class="story-table-section" aria-labelledby="story-table-title">
+        <h2 id="story-table-title">Story chronology at a glance</h2>
+        <p>Browse the story order alongside the timeline. The table follows the active category and search filters.</p>
+        <div class="story-table-wrap">
+          <table class="story-table">
+            <caption>Kingdom Hearts games and their main chronological story beats</caption>
+            <thead><tr><th scope="col">#</th><th scope="col">Game</th><th scope="col">Story beat</th></tr></thead>
+            <tbody id="story-table-rows">
+              <tr><th scope="row">1</th><td>Union χ</td><td>The ancient Keyblade War scatters wielders into different futures.</td></tr>
+              <tr><th scope="row">2</th><td>Dark Road</td><td>Young Xehanort and Eraqus investigate the disappearance of Keyblade wielders.</td></tr>
+              <tr><th scope="row">3</th><td>Birth by Sleep</td><td>Terra, Aqua, and Ventus face Master Xehanort's plan.</td></tr>
+              <tr><th scope="row">4</th><td>0.2 Birth by Sleep</td><td>Aqua struggles to survive in the Realm of Darkness.</td></tr>
+              <tr><th scope="row">5</th><td>Kingdom Hearts</td><td>Sora begins his search for Riku and Kairi after the islands fall.</td></tr>
+              <tr><th scope="row">6</th><td>Chain of Memories</td><td>Castle Oblivion reshapes Sora's memories and tests his trust.</td></tr>
+              <tr><th scope="row">7</th><td>358/2 Days</td><td>Roxas, Axel, and Xion form a friendship inside Organization XIII.</td></tr>
+              <tr><th scope="row">8</th><td>Kingdom Hearts II</td><td>Sora wakes and confronts Organization XIII's plan for Kingdom Hearts.</td></tr>
+              <tr><th scope="row">9</th><td>Re:coded</td><td>A message hidden in Jiminy's journal leads to a digital investigation.</td></tr>
+              <tr><th scope="row">10</th><td>Dream Drop Distance</td><td>Sora and Riku's Mark of Mastery exam reveals Xehanort's return.</td></tr>
+              <tr><th scope="row">11</th><td>Kingdom Hearts III</td><td>The guardians of light reunite for the final clash with Xehanort.</td></tr>
+              <tr><th scope="row">12</th><td>Melody of Memory</td><td>Kairi follows her memories to uncover a path toward Sora.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <div class="timeline" id="story-list">
         <article class="story-card" data-category="saga" data-search="union x union cross chi wielders foretellers book of prophecies keyblade war">
@@ -2042,6 +2083,7 @@
     const filterButtons = document.querySelectorAll(".filter");
     const searchInput = document.querySelector("#story-search");
     const cards = document.querySelectorAll(".story-card");
+    const storyTableRows = document.querySelectorAll("#story-table-rows tr");
     const emptyState = document.querySelector("#empty-state");
     let activeFilter = "all";
 
@@ -2049,13 +2091,14 @@
       const query = searchInput.value.trim().toLowerCase();
       let visibleCount = 0;
 
-      cards.forEach((card) => {
+      cards.forEach((card, index) => {
         const categoryMatches = activeFilter === "all" ||
           (activeFilter === "saga" ? card.dataset.category === "saga" : card.dataset.category === "side");
         const searchMatches = !query || card.dataset.search.includes(query) ||
           card.textContent.toLowerCase().includes(query);
         const visible = categoryMatches && searchMatches;
         card.hidden = !visible;
+        storyTableRows[index].hidden = !visible;
         if (visible) visibleCount += 1;
       });
 
