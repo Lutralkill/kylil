@@ -8,6 +8,31 @@
   <link rel="canonical" href="https://kings.com/">
   <title>Kingdom Hearts — Story Archive</title>
   <script>
+    window.addEventListener("error", (event) => {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement) || !image.closest(".artwork-showcase") || image.dataset.fallbackApplied) return;
+
+      image.dataset.fallbackApplied = "true";
+      image.alt = "Original abstract artwork displayed because the linked image could not load";
+      const palettes = [
+        ["#193b66", "#695784", "#f0c58f"],
+        ["#18264e", "#72518b", "#e7a9a0"],
+        ["#174d68", "#5a7291", "#f1c17d"],
+        ["#2b315c", "#745f9a", "#b7d9e8"]
+      ];
+      const [sky, dusk, light] = palettes[Array.from(document.querySelectorAll(".artwork-showcase img")).indexOf(image) % palettes.length];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset=".68" stop-color="${dusk}"/><stop offset="1" stop-color="#10162f"/></linearGradient></defs><rect width="640" height="360" fill="url(#sky)"/><circle cx="430" cy="105" r="52" fill="${light}" opacity=".72"/><circle cx="430" cy="105" r="78" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M0 282Q125 224 250 275T500 265T640 250V360H0Z" fill="#12172f" opacity=".8"/><path d="M0 304Q150 260 290 300T640 278" fill="none" stroke="${light}" stroke-opacity=".55" stroke-width="3"/><g fill="#fff" opacity=".72"><circle cx="103" cy="72" r="3"/><circle cx="225" cy="115" r="2"/><circle cx="540" cy="52" r="2"/><circle cx="570" cy="156" r="3"/></g></svg>`;
+      image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+
+      const caption = image.closest("figure")?.querySelector("figcaption");
+      if (caption && !caption.querySelector(".image-fallback-note")) {
+        const note = document.createElement("span");
+        note.className = "image-fallback-note";
+        note.textContent = "The linked image is unavailable; showing original artwork instead.";
+        caption.append(note);
+      }
+    }, true);
+
     try {
       const savedTheme = localStorage.getItem("kh-story-archive-theme");
       if (savedTheme === "light" || savedTheme === "dark") {
@@ -412,6 +437,8 @@
     }
 
     .hero p { max-width: 650px; margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .hero .background-credit { font-size: .78rem; }
+    .background-credit a { color: var(--gold-text); }
 
     .hero-art {
       width: min(310px, 100%);
@@ -858,9 +885,12 @@
 
     body {
       background:
-        radial-gradient(ellipse at 82% 22%, #56b5e526, transparent 38rem),
-        radial-gradient(ellipse at 15% 76%, #188bd32b, transparent 40rem),
-        linear-gradient(160deg, #081a32 0%, #0b2d50 52%, #081629 100%);
+        linear-gradient(160deg, #080d21dd 0%, #171a39cc 48%, #091a31e0 100%),
+        url("https://www.khwiki.com/Special:FilePath/Why_Sora_Was_Chosen_02_KHII.png") center / cover fixed no-repeat,
+        radial-gradient(ellipse at 50% 42%, #f6cf9d18, transparent 32rem),
+        radial-gradient(ellipse at 82% 22%, #8d75d72b, transparent 38rem),
+        radial-gradient(ellipse at 15% 76%, #328ecb2b, transparent 40rem),
+        linear-gradient(160deg, #080d21 0%, #171a39 48%, #091a31 100%);
     }
 
     :root[data-theme="light"] body::before {
@@ -874,15 +904,20 @@
     :root[data-theme="light"] body::after {
       border-color: #7454bf20;
       background:
-        radial-gradient(circle at 50% 50%, #fffaff 0 5%, #d7c6f4 5.3% 5.7%, transparent 6%),
-        radial-gradient(ellipse at 50% 50%, transparent 0 18%, #9a7bdc26 18.2% 18.5%, transparent 18.8% 38%, #7356bd20 38.2% 38.5%, transparent 38.8% 58%, #b39be51a 58.2% 58.5%, transparent 58.8%),
-        radial-gradient(circle at 50% 50%, #b49ce526 0 24%, #7454bf12 38%, transparent 68%);
+        radial-gradient(circle at 50% 50%, #fff3d8 0 2.8%, #d7c6f4 3.2% 3.5%, transparent 3.8%),
+        linear-gradient(32deg, transparent 0 37%, #d8c6f21c 37.2% 37.7%, transparent 38% 62%, #f3d9a51c 62.2% 62.7%, transparent 63%),
+        linear-gradient(148deg, transparent 0 37%, #a9d8ff1b 37.2% 37.7%, transparent 38% 62%, #d8c6f21b 62.2% 62.7%, transparent 63%),
+        radial-gradient(ellipse at 50% 50%, transparent 0 18%, #f2d69a30 18.2% 18.5%, transparent 18.8% 38%, #a9d8ff26 38.2% 38.5%, transparent 38.8% 58%, #d5c1f126 58.2% 58.5%, transparent 58.8%),
+        radial-gradient(circle at 50% 50%, #d8c6f226 0 24%, #7454bf12 38%, transparent 68%);
       box-shadow: inset 0 0 90px #39245c12, 0 0 0 34px #7454bf08, 0 0 0 82px #7454bf08, 0 0 100px #7454bf14;
       opacity: .08;
     }
 
     :root[data-theme="light"] body {
       background:
+        linear-gradient(160deg, #f8f4ffe0 0%, #eee8f8c9 52%, #f4effbe0 100%),
+        url("https://www.khwiki.com/Special:FilePath/Why_Sora_Was_Chosen_02_KHII.png") center / cover fixed no-repeat,
+        radial-gradient(ellipse at 50% 42%, #ffe1b52e, transparent 32rem),
         radial-gradient(ellipse at 82% 22%, #9a7bdc18, transparent 38rem),
         radial-gradient(ellipse at 15% 76%, #7454bf16, transparent 40rem),
         linear-gradient(160deg, #f8f4ff 0%, #eee8f8 52%, #f4effb 100%);
@@ -1008,6 +1043,7 @@
     .artwork-card figcaption { padding: 12px; color: var(--muted); font-size: .84rem; line-height: 1.5; }
     .artwork-card figcaption strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: .95rem; }
     .artwork-card figcaption a { color: var(--gold-text); }
+    .image-fallback-note { display: block; margin-top: 6px; color: var(--blue); }
     .game-artwork-title { margin: 24px 0 6px; font-size: 1.1rem; }
     .game-artwork-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; }
     .game-artwork-card { min-width: 0; overflow: hidden; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--card-background); }
@@ -1129,6 +1165,7 @@
       <div class="eyebrow">A story-first guide</div>
       <h1 id="page-title">One heart.<br>Many worlds.</h1>
       <p>Follow the connected stories, friendships, and turning points across the Kingdom Hearts games. No combat guides or collectibles—just the narrative.</p>
+      <p class="background-credit">Background screenshot: <a href="https://www.khwiki.com/File:Why_Sora_Was_Chosen_02_KHII.png" target="_blank" rel="noopener noreferrer">“Why Sora Was Chosen 02” from Kingdom Hearts II</a>. © Square Enix; displayed with permission.</p>
       <div class="hero-art" role="img" aria-label="Original artwork: a luminous connected heart suspended among stars">
         <svg viewBox="0 0 520 290" aria-hidden="true">
           <defs>
