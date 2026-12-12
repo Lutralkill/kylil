@@ -417,6 +417,7 @@
         radial-gradient(circle at 28% 68%, #a9d8ff44 0 7%, transparent 8%),
         linear-gradient(145deg, #263e68, #554b7d 58%, #9c6c78);
     }
+    .page-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .page-art::before {
       position: absolute;
       width: 82px;
@@ -427,16 +428,6 @@
       border-radius: 50%;
       box-shadow: 0 0 0 12px #ffffff0b, 0 0 28px #a9d8ff55;
       content: "";
-    }
-    .page-art::after {
-      position: absolute;
-      left: 22px;
-      bottom: 18px;
-      color: #fff;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 2.4rem;
-      text-shadow: 0 4px 18px #101329;
-      content: attr(data-mark);
     }
     .page-art[data-category="Characters"] {
       background: linear-gradient(145deg, #2a3f70, #73588b 58%, #c18c79);
@@ -1038,6 +1029,43 @@
       return section;
     }
 
+    function createCategoryArtwork(category) {
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNamespace, "svg");
+      svg.setAttribute("viewBox", "0 0 560 180");
+      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+      svg.setAttribute("aria-hidden", "true");
+
+      const draw = (tag, attributes) => {
+        const element = document.createElementNS(svgNamespace, tag);
+        for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+        svg.append(element);
+      };
+
+      draw("circle", { cx: "420", cy: "46", r: "27", fill: "#fff1c8", opacity: ".82" });
+      draw("circle", { cx: "420", cy: "46", r: "43", fill: "none", stroke: "#fff5db", "stroke-opacity": ".4" });
+      draw("path", { d: "M0 137 Q90 102 180 133 T360 127 T560 118 V180 H0Z", fill: "#121a35", "fill-opacity": ".72" });
+
+      if (category === "Characters") {
+        draw("circle", { cx: "205", cy: "75", r: "14", fill: "#d8efff", opacity: ".88" });
+        draw("path", { d: "M174 134 Q177 98 205 98 Q233 98 237 134Z", fill: "#c5a9e8", opacity: ".82" });
+        draw("circle", { cx: "264", cy: "83", r: "12", fill: "#ffe0bb", opacity: ".82" });
+        draw("path", { d: "M238 137 Q241 105 264 105 Q287 105 291 137Z", fill: "#86c9ed", opacity: ".78" });
+      } else if (category === "Worlds") {
+        draw("path", { d: "M0 143 100 74 174 129 260 58 362 137 435 82 560 145Z", fill: "#a9d8ff", "fill-opacity": ".38" });
+        draw("path", { d: "M0 155 116 111 205 153 319 95 420 150 500 113 560 140V180H0Z", fill: "#0c2b49", "fill-opacity": ".7" });
+      } else if (category === "Organizations") {
+        draw("path", { d: "M105 145V86l25-22 25 22v59M172 145V69l25-25 25 25v76M239 145V86l25-22 25 22v59", fill: "none", stroke: "#e1c4ef", "stroke-width": "5", "stroke-opacity": ".68" });
+        draw("path", { d: "M91 145H303", fill: "none", stroke: "#fff1c8", "stroke-width": "3", "stroke-opacity": ".62" });
+      } else {
+        draw("circle", { cx: "218", cy: "91", r: "48", fill: "none", stroke: "#e1d0ff", "stroke-width": "2", "stroke-opacity": ".72" });
+        draw("circle", { cx: "218", cy: "91", r: "32", fill: "none", stroke: "#fff1c8", "stroke-width": "2", "stroke-opacity": ".76" });
+        draw("path", { d: "M218 32V150M159 91H277M177 50l82 82M259 50l-82 82", fill: "none", stroke: "#c1dfff", "stroke-width": "1.5", "stroke-opacity": ".55" });
+      }
+
+      return svg;
+    }
+
     searchInput.addEventListener("input", () => renderPages(currentPages));
     categoryFilter.addEventListener("change", () => renderPages(currentPages));
 
@@ -1069,9 +1097,9 @@
         visual.className = "page-art";
         const pageCategory = page.category ?? "Lore";
         visual.dataset.category = pageCategory;
-        visual.dataset.mark = ({ Characters: "✦", Worlds: "◉", Organizations: "◆", Lore: "⌁" })[pageCategory] ?? "✦";
         visual.setAttribute("role", "img");
         visual.setAttribute("aria-label", `Illustrative ${pageCategory.toLowerCase()} artwork`);
+        visual.append(createCategoryArtwork(pageCategory));
         const categoryLabel = document.createElement("span");
         categoryLabel.className = "page-category";
         categoryLabel.textContent = page.category ?? "Community";
